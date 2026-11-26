@@ -1,4 +1,4 @@
-// Versão JARVIS do painel (3.14.7): o visual HUD do kit jarvis-painel (núcleo com
+// Versêo JARVIS do painel (3.14.7): o visual HUD do kit jarvis-painel (núcleo com
 // anéis, partida "bom dia", voz em português, barra de comando) com os dados de
 // verdade do /api/painel. Mesmo login e mesmas rotas de dados do painel clássico;
 // só lê — Aprovar/Depois marcam apenas neste navegador.
@@ -151,11 +151,11 @@ try{marcas=JSON.parse(LS.get('jarvis.marcas','{}'))||{}}catch(e){marcas={}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function n(v,c){return v==null||isNaN(v)?'–':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:c==null?1:c})}
 function hm(t){return t?new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'–'}
-function ha(t){if(!t)return'ainda não rodou';var s=Date.now()/1000-t;if(s<0)return'agora';if(s<90)return'há 1 min';if(s<3600)return'há '+Math.round(s/60)+' min';if(s<86400)return'há '+Math.round(s/3600)+' h';return'há '+Math.round(s/86400)+' d'}
+function ha(t){if(!t)return'ainda nêo rodou';var s=Date.now()/1000-t;if(s<0)return'agora';if(s<90)return'há 1 min';if(s<3600)return'há '+Math.round(s/60)+' min';if(s<86400)return'há '+Math.round(s/3600)+' h';return'há '+Math.round(s/86400)+' d'}
 function plural(q,um,varios){return q+' '+(q===1?um:varios)}
 function idDe(s){s=String(s);var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return'i'+h.toString(36)}
-var NOMES={maquina:'Máquina',bots:'Bots',producao:'Produção',publicacao:'Publicação',creditos:'Créditos',sites:'Sites',vagas:'Vagas',terminais:'Terminais'};
-var ROT={ok:'ok',erro:'erro',aviso:'atenção',semdados:'sem dados',rodando:'rodando'};
+var NOMES={maquina:'Máquina',bots:'Bots',producao:'Produçêo',publicacao:'Publicaçêo',creditos:'Créditos',sites:'Sites',vagas:'Vagas',terminais:'Terminais'};
+var ROT={ok:'ok',erro:'erro',aviso:'atençêo',semdados:'sem dados',rodando:'rodando'};
 function estadoGrupo(nome,g,al){if(!g||!g.ok)return'semdados';if(g.nao_configurado)return'semdados';var e=al.filter(function(a){return a.grupo===nome});if(e.some(function(a){return a.nivel==='erro'}))return'erro';if(e.length)return'aviso';return'ok'}
 // Uma frase curta por sistema, a partir dos dados de cada grupo.
 function somaBots(d){var t={rodando:0,na_fila:0,falhas:0};(d.bots||[]).forEach(function(b){t.rodando+=b.jobs.rodando;t.na_fila+=b.jobs.na_fila;t.falhas+=(b.falhas_24h||[]).length});return t}
@@ -169,10 +169,10 @@ var FRASE={
   creditos:function(d){var c=(d.claude&&d.claude.limites)||[],x=d.codex||{};return c.map(function(l){return String(l.nome).replace(/^Semana \(todos\)$/,'Claude semana').replace(/^Semana · /,'')+' '+n(l.pct,0)+'%'}).join(' · ')+(x.pct!=null?' · Codex '+n(x.pct,0)+'%':'')},
   sites:function(d){if(d.desligado)return'checagem desligada';var s=d.sites||[];if(!s.length)return d.checando?'checando agora…':'sem leitura ainda';var ok=s.filter(function(x){return x.ok}).length,ruins=s.filter(function(x){return!x.ok}).map(function(x){return String(x.url).replace(/^https?:\/\//,'')});return ok+' de '+s.length+' no ar'+(ruins.length?' · fora: '+ruins.join(', '):'')},
   vagas:function(d){return(d.classes||[]).filter(function(c){return c.ocupadas||c.esperando||c.classe==='gpu'||c.classe==='render'}).map(function(c){return c.classe+' '+c.ocupadas+'/'+c.vagas+(c.dono?' ('+c.dono+')':'')+(c.esperando?' +'+c.esperando+' esperando':'')}).join(' · ')},
-  terminais:function(d){var v=d.vivos||[],f=v.filter(function(t){return t.origem&&t.origem.tipo==='fisica'}).length;return plural(v.length,'sessão viva','sessões vivas')+': '+f+' sua'+(f===1?'':'s')+' · '+(v.length-f)+' de agente'+(v.length-f===1?'':'s')+' · '+plural((d.interrompidos||[]).length,'interrompida','interrompidas')}
+  terminais:function(d){var v=d.vivos||[],f=v.filter(function(t){return t.origem&&t.origem.tipo==='fisica'}).length;return plural(v.length,'sessêo viva','sessões vivas')+': '+f+' sua'+(f===1?'':'s')+' · '+(v.length-f)+' de agente'+(v.length-f===1?'':'s')+' · '+plural((d.interrompidos||[]).length,'interrompida','interrompidas')}
 };
 function sistemas(){var al=D.alertas||[];return Object.keys(NOMES).map(function(nome){var g=D.grupos[nome],st=estadoGrupo(nome,g,al),fr;
-  try{fr=g&&g.ok&&g.nao_configurado?'não configurado':g&&g.ok?FRASE[nome](g.dados||{}):(g&&g.erro)||'fonte ausente'}catch(e){fr='não consegui ler: '+e.message}
+  try{fr=g&&g.ok&&g.nao_configurado?'nêo configurado':g&&g.ok?FRASE[nome](g.dados||{}):(g&&g.erro)||'fonte ausente'}catch(e){fr='nêo consegui ler: '+e.message}
   if(st==='ok'&&nome==='vagas'&&g&&g.dados&&(g.dados.classes||[]).some(function(c){return c.ocupadas}))st='rodando';
   return{nome:nome,estado:st,frase:fr}})}
 function esperando(){var it=(D.grupos.esperando&&D.grupos.esperando.ok&&D.grupos.esperando.dados.itens)||[],vistos={},out=[];
@@ -207,7 +207,7 @@ function graficos(){var h='',m=dg('maquina'),cr=dg('creditos'),pb=dg('publicacao
   if(cr){((cr.claude&&cr.claude.limites)||[]).forEach(function(l){an.push(anel(l.pct,String(l.nome).replace(/^Semana \(todos\)$/,'Claude semana').replace(/^Semana · /,''),'creditos'))});if(cr.codex&&cr.codex.pct!=null)an.push(anel(cr.codex.pct,'Codex','creditos'))}
   if(an.length)h+='<h3>Máquina e limites</h3><div class="gbox aneis">'+an.join('')+'</div>';
   if(pb){var sc=pb.semana_por_canal||{},hj=pb.hoje_por_canal||{},ks=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}),mx=ks.length?sc[ks[0]]:1;
-    h+='<h3>Publicação na semana</h3><div class="gbox barras" data-det="sis:publicacao" tabindex="0">'+(ks.map(function(k){return'<div class="bl"><span>'+esc(k)+'</span><span class="tr"><i class="'+(hj[k]?'hj':'')+'" style="width:'+Math.max(3,100*sc[k]/mx).toFixed(0)+'%"></i></span><b>'+sc[k]+'</b></div>'}).join('')||'<small>nada na semana</small>')+'</div>'}
+    h+='<h3>Publicaçêo na semana</h3><div class="gbox barras" data-det="sis:publicacao" tabindex="0">'+(ks.map(function(k){return'<div class="bl"><span>'+esc(k)+'</span><span class="tr"><i class="'+(hj[k]?'hj':'')+'" style="width:'+Math.max(3,100*sc[k]/mx).toFixed(0)+'%"></i></span><b>'+sc[k]+'</b></div>'}).join('')||'<small>nada na semana</small>')+'</div>'}
   if(vg){h+='<h3>Vagas</h3><div class="gbox" data-det="sis:vagas" tabindex="0">'+(vg.classes||[]).map(function(c){var b='';for(var i=0;i<c.vagas;i++)b+='<i class="'+(i<c.ocupadas?'on':'')+'" title="'+esc(i<c.ocupadas&&c.dono?c.dono:'livre')+'"></i>';for(var k=0;k<(c.esperando||0);k++)b+='<i class="esp" title="esperando"></i>';
     return'<div class="vg"><span>'+esc(c.classe)+'</span><span class="bl">'+b+'</span></div>'}).join('')+'</div>'}
   if(pr){var ag=Date.now()/1000,J=12*3600,ev=(pr.timers||[]).filter(function(t){return t.proxima&&t.proxima>=ag&&t.proxima<=ag+J}).sort(function(a,b){return a.proxima-b.proxima}),tl='',ult={};
@@ -250,7 +250,7 @@ var DET={
   producao:function(d){var lr=function(x){return lnt(x.unidade+(x.edicao?' · '+x.edicao:''),(x.resultado||'rodando')+(x.dur_s?' em '+Math.round(x.dur_s/60)+' min':'')+(x.motivo?' — '+x.motivo:'')+(x.presa?' · presa há '+x.aberta_min+' min':''),x.presa||x.resultado==='falhou'?'erro':'')};
     return bloco('Rodadas de hoje',(d.hoje||[]).map(lr).join('')||lnt('hoje','nenhuma rodada ainda'))+bloco('Presas',(d.presas||[]).map(lr).join(''))+bloco('Falhas',(d.falhas||[]).map(lr).join(''))
       +bloco('Esperas longas',(d.esperas||[]).map(function(e){return lnt(e.chave,e.estado+' desde '+quando(e.desde)+(e.passou_teto?' · passou do teto':''),e.passou_teto?'aviso':'')}).join(''))
-      +bloco('Agenda dos timers',(d.timers||[]).filter(function(t){return t.proxima}).sort(function(a,b){return a.proxima-b.proxima}).slice(0,25).map(function(t){return lnt(t.unidade,'próxima '+emQuanto(t.proxima)+' · última '+(t.ultima?ha(t.ultima):'ainda não rodou'))}).join(''))},
+      +bloco('Agenda dos timers',(d.timers||[]).filter(function(t){return t.proxima}).sort(function(a,b){return a.proxima-b.proxima}).slice(0,25).map(function(t){return lnt(t.unidade,'próxima '+emQuanto(t.proxima)+' · última '+(t.ultima?ha(t.ultima):'ainda nêo rodou'))}).join(''))},
   publicacao:function(d){var hj=d.hoje_por_canal||{},sc=d.semana_por_canal||{};
     return bloco('Hoje',Object.keys(hj).map(function(k){return lnt(k,plural(hj[k],'vídeo','vídeos'))}).join('')||lnt('hoje','nada ainda'))
       +bloco('Semana por canal',Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}).map(function(k){return lnt(k,plural(sc[k],'vídeo','vídeos'))}).join(''))
@@ -270,44 +270,44 @@ var fTexto='';
 function abrirDet(chave){if(!D)return;var p=chave.split(':'),tit='',h='',fala='';
   if(p[0]==='sis'){var nome=p[1],g=D.grupos[nome],s=sistemas().filter(function(x){return x.nome===nome})[0];tit=NOMES[nome];fala=tit+': '+(s?s.frase:'')+'.';
     h='<p class="exp">'+esc(EXPLICA[nome]||'')+'</p>'+ln('agora',esc(s?ROT[s.estado]+' — '+s.frase:'–'),s&&(s.estado==='erro'||s.estado==='aviso')?s.estado:'');
-    var al=(D.alertas||[]).filter(function(a){return a.grupo===nome});if(al.length)h+=bloco('Alertas',al.map(function(a){return lnt(a.nivel==='erro'?'erro':'atenção',a.texto,a.nivel)}).join(''));
-    try{h+=g&&g.ok&&g.nao_configurado?lnt('fonte','não configurado (veja o README)','aviso'):g&&g.ok?DET[nome](g.dados||{}):lnt('fonte',(g&&g.erro)||'sem dados','aviso')}catch(e){h+=lnt('erro ao ler',e.message,'erro')}
+    var al=(D.alertas||[]).filter(function(a){return a.grupo===nome});if(al.length)h+=bloco('Alertas',al.map(function(a){return lnt(a.nivel==='erro'?'erro':'atençêo',a.texto,a.nivel)}).join(''));
+    try{h+=g&&g.ok&&g.nao_configurado?lnt('fonte','nêo configurado (veja o README)','aviso'):g&&g.ok?DET[nome](g.dados||{}):lnt('fonte',(g&&g.erro)||'sem dados','aviso')}catch(e){h+=lnt('erro ao ler',e.message,'erro')}
     if(g&&g.ausentes&&g.ausentes.length)h+=bloco('Fontes sem dados',lnt('arquivos',g.ausentes.join(', '),'aviso'))}
   else if(p[0]==='esp'){var x=esperando().filter(function(i){return i.id===p[1]})[0];if(!x)return;tit='Esperando você';fala=x.texto;
     var o={alerta:'Alerta automático do painel: uma regra viu algo fora do normal agora.',manual:'Aviso manual com prazo, guardado no arquivo de avisos da config.',pendencia:'Pendência anotada no seu arquivo de pendências (o que ficou para olhar depois).',falha:'Falha de um trabalho dos bots nas últimas 24 h.'};
-    h='<p class="exp">'+esc(x.texto)+'</p>'+lnt('tipo',o[x.tipo]||x.tipo)+lnt('nível',x.nivel==='erro'?'erro':x.nivel==='aviso'?'atenção':'informação',x.nivel)+lnt('marcado na tela',marcas[x.id]?(marcas[x.id]==='aprovado'?'Visto':'Depois'):'não');
+    h='<p class="exp">'+esc(x.texto)+'</p>'+lnt('tipo',o[x.tipo]||x.tipo)+lnt('nível',x.nivel==='erro'?'erro':x.nivel==='aviso'?'atençêo':'informaçêo',x.nivel)+lnt('marcado na tela',marcas[x.id]?(marcas[x.id]==='aprovado'?'Visto':'Depois'):'nêo');
     var it=(D.grupos.esperando&&D.grupos.esperando.dados&&D.grupos.esperando.dados.itens)||[],orig=it.concat(D.alertas||[]).filter(function(i){return i.texto===x.texto})[0];
     if(orig&&orig.grupo&&NOMES[orig.grupo])h+='<p class="dica">Vem de <a href="#" data-det="sis:'+orig.grupo+'">'+esc(NOMES[orig.grupo])+'</a> — clique para ver o sistema.</p>'}
   else if(p[0]==='pub'){var u=((dg('publicacao')||{}).ultimos||[])[Number(p[1])];if(!u)return;tit='Publicado';fala=u.titulo||'';
-    h=(u.miniatura&&/^https:\/\/i\.ytimg\.com\//.test(u.miniatura)?'<p><img src="'+esc(u.miniatura)+'" alt="" style="max-width:100%;border-radius:10px"></p>':'')+'<p class="exp">'+esc(u.titulo||u.video_id)+'</p>'+lnt('canal',u.canal)+lnt('quando',quando(u.quando))+lnt('público',u.publico===false?'não':'sim')+lnt('miniatura',u.thumb_ok===false?'faltando':'ok')
+    h=(u.miniatura&&/^https:\/\/i\.ytimg\.com\//.test(u.miniatura)?'<p><img src="'+esc(u.miniatura)+'" alt="" style="max-width:100%;border-radius:10px"></p>':'')+'<p class="exp">'+esc(u.titulo||u.video_id)+'</p>'+lnt('canal',u.canal)+lnt('quando',quando(u.quando))+lnt('público',u.publico===false?'nêo':'sim')+lnt('miniatura',u.thumb_ok===false?'faltando':'ok')
       +(/^https:\/\/(www\.)?youtube\.com\//.test(u.url||'')?ln('link','<a href="'+esc(u.url)+'" target="_blank" rel="noopener">abrir no YouTube</a>'):'')}
   else if(p[0]==='term'){var td=dg('terminais')||{},t=(td.vivos||[]).concat(td.interrompidos||[]).filter(function(s){return s.session_id===p[1]})[0];if(!t)return;
     var o=t.origem||{},r=t.retrato||{},x=t.transcript||{},pr=t.processo,viva=(td.vivos||[]).indexOf(t)>=0;
-    tit=(o.tipo==='fisica'?'Sessão sua':o.tipo==='agente'?'Sessão de agente':'Sessão')+' · '+(t.projeto||'?');
+    tit=(o.tipo==='fisica'?'Sessêo sua':o.tipo==='agente'?'Sessêo de agente':'Sessêo')+' · '+(t.projeto||'?');
     fala=tit+'. '+(o.quem?'Aberta por '+o.quem+'. ':'')+(r.modelo?'Modelo '+r.modelo+(r.esforco?', esforço '+r.esforco:'')+'. ':'')+(r.ctx_pct!=null?'Contexto em '+r.ctx_pct+' por cento. ':'')+(x.ultimo_pedido?'Último pedido: '+x.ultimo_pedido:'');
-    var ent={cli:'aberta à mão (claude no terminal)','sdk-cli':'automática (claude -p, sem tela)'}[t.entrada]||t.entrada||'–';
-    h='<p class="exp">'+esc(o.tipo==='fisica'?'Você abriu esta sessão num terminal. Ela só anda quando você digita.':o.tipo==='agente'?'Esta sessão foi aberta por um agente ('+o.quem+'). Ela trabalha sozinha e fecha quando termina.':'Não deu para saber quem abriu esta sessão.')+(viva?'':' Esta sessão foi INTERROMPIDA: o processo sumiu sem fechar direito.')+'</p>'
+    var ent={cli:'aberta à mêo (claude no terminal)','sdk-cli':'automática (claude -p, sem tela)'}[t.entrada]||t.entrada||'–';
+    h='<p class="exp">'+esc(o.tipo==='fisica'?'Você abriu esta sessêo num terminal. Ela só anda quando você digita.':o.tipo==='agente'?'Esta sessêo foi aberta por um agente ('+o.quem+'). Ela trabalha sozinha e fecha quando termina.':'Nêo deu para saber quem abriu esta sessêo.')+(viva?'':' Esta sessêo foi INTERROMPIDA: o processo sumiu sem fechar direito.')+'</p>'
       +bloco('Quem abriu e controla',lnt('tipo',o.tipo==='fisica'?'física (você)':o.tipo==='agente'?'agente':'desconhecido',o.tipo==='agente'?'':'')+lnt('quem',o.quem||'–')+(o.unidade?lnt('unidade do sistema',o.unidade):'')+lnt('como entrou',ent)+((o.cadeia||[]).length?lnt('processos pais',o.cadeia.join('  ←  ')):''))
-      +bloco('Sessão',(r.nome?lnt('nome',r.nome):'')+lnt('projeto',t.projeto||'?')+(r.ativo?lnt('mexendo agora em',r.ativo):'')+lnt('pasta',t.cwd||'–')+lnt('terminal',t.tty||'sem terminal')+lnt('aberta',quando(t.inicio))+lnt('id',t.session_id))
-      +bloco('Modelo',lnt('modelo',r.modelo||x.modelo||'–')+(r.esforco?lnt('esforço',r.esforco):'')+(r.rapido?lnt('modo rápido','ligado'):'')+(r.versao?lnt('Claude Code',r.versao):'')+(r.em?'':lnt('retrato da statusline','sem — sessão sem barra de status (claude -p) ou ainda não desenhou','')))
+      +bloco('Sessêo',(r.nome?lnt('nome',r.nome):'')+lnt('projeto',t.projeto||'?')+(r.ativo?lnt('mexendo agora em',r.ativo):'')+lnt('pasta',t.cwd||'–')+lnt('terminal',t.tty||'sem terminal')+lnt('aberta',quando(t.inicio))+lnt('id',t.session_id))
+      +bloco('Modelo',lnt('modelo',r.modelo||x.modelo||'–')+(r.esforco?lnt('esforço',r.esforco):'')+(r.rapido?lnt('modo rápido','ligado'):'')+(r.versao?lnt('Claude Code',r.versao):'')+(r.em?'':lnt('retrato da statusline','sem — sessêo sem barra de status (claude -p) ou ainda nêo desenhou','')))
       +(r.em?bloco('Uso',lnt('contexto',(r.ctx_pct!=null?r.ctx_pct+'%':'–')+(r.ctx_tokens?' · '+n(r.ctx_tokens/1000,0)+' mil de '+n((r.ctx_janela||0)/1000,0)+' mil tokens':''),r.ctx_pct>=85?'erro':r.ctx_pct>=70?'aviso':'')+lnt('custo equivalente','US$ '+Number(r.custo_usd||0).toFixed(2))+lnt('tempo total',r.dur_ms?Math.round(r.dur_ms/60000)+' min':'–')+lnt('tempo do modelo',r.api_ms?Math.round(r.api_ms/60000)+' min':'–')+lnt('linhas mudadas','+'+n(r.linhas_mais,0)+' / −'+n(r.linhas_menos,0))+lnt('lido',ha(r.em))):'')
       +(pr?bloco('Processo',lnt('CPU',n(pr.cpu)+'%')+lnt('memória',n(pr.mem_mb,0)+' MB')+lnt('rodando há',ha(Date.now()/1000-pr.rodando_s).replace('há ',''))):'')
       +bloco('Conversa',lnt('última atividade',x.ultima_atividade?quando(x.ultima_atividade):'–')+lnt('último pedido',x.ultimo_pedido||'–')+lnt('última resposta',x.ultima_resposta||'–')+(x.tamanho_mb!=null?lnt('tamanho',n(x.tamanho_mb)+' MB'):''))
-      +'<h4>O que fazer com esta sessão</h4><p class="acoes"><button type="button" class="fch" id="bConv" data-sid="'+esc(t.session_id)+'">👁 Visualizar conversa</button>'
+      +'<h4>O que fazer com esta sessêo</h4><p class="acoes"><button type="button" class="fch" id="bConv" data-sid="'+esc(t.session_id)+'">👁 Visualizar conversa</button>'
       +(viva&&t.tmux?'<button type="button" class="fch" id="bTela" data-sid="'+esc(t.session_id)+'">🖥 Ver tela ao vivo</button>'+(td.assumir?'<button type="button" class="fch quente" id="bAssumir" data-sid="'+esc(t.session_id)+'">⌨ Assumir</button>':''):'')+'</p>'
       +(viva&&!t.tmux?'<p class="dica">Ver a tela ao vivo e assumir só funcionam em sessões abertas dentro do tmux do painel (<b>tmux -L '+esc(td.tmux_servidor||'painel')+' new -s nome claude</b>). Aqui é só visualizar a conversa.</p>':'')
       +(viva&&t.tmux&&!td.assumir?'<p class="dica">Assumir está desligado (inicie o painel com PAINEL_ASSUMIR=1).</p>':'')
-      +'<pre id="tela" class="tela oculto"></pre><div id="assumir" class="assumir oculto"><p class="dica">Você está digitando NESTA sessão'+(o.tipo==='fisica'?' (a mesma que está aberta no seu terminal)':'')+'. Enter envia; Shift+Enter quebra linha.</p><textarea id="aTexto" rows="3" placeholder="Escreva o pedido para esta sessão…"></textarea><p class="acoes"><button type="button" class="fch quente" data-env="texto">Enviar</button><button type="button" class="fch" data-env="Escape">Esc (parar)</button><button type="button" class="fch" data-env="C-c">Ctrl+C</button><button type="button" class="fch" data-env="Up">↑</button><button type="button" class="fch" data-env="Down">↓</button><button type="button" class="fch" data-env="Enter">Enter</button></p><p class="sub" id="aMsg"></p></div>'
+      +'<pre id="tela" class="tela oculto"></pre><div id="assumir" class="assumir oculto"><p class="dica">Você está digitando NESTA sessêo'+(o.tipo==='fisica'?' (a mesma que está aberta no seu terminal)':'')+'. Enter envia; Shift+Enter quebra linha.</p><textarea id="aTexto" rows="3" placeholder="Escreva o pedido para esta sessêo…"></textarea><p class="acoes"><button type="button" class="fch quente" data-env="texto">Enviar</button><button type="button" class="fch" data-env="Escape">Esc (parar)</button><button type="button" class="fch" data-env="C-c">Ctrl+C</button><button type="button" class="fch" data-env="Up">↑</button><button type="button" class="fch" data-env="Down">↓</button><button type="button" class="fch" data-env="Enter">Enter</button></p><p class="sub" id="aMsg"></p></div>'
       +'<div id="conv" class="conv oculto"></div>'}
   if(!tit)return;fTexto=fala;$('fTit').textContent=tit;$('fCorpo').innerHTML=h;$('folha').classList.add('aberta');$('fFechar').focus()}
 var convT=null,telaT=null,confirmouAssumir=false;
 function fecharDet(){$('folha').classList.remove('aberta');if(convT){clearInterval(convT);convT=null}if(telaT){clearInterval(telaT);telaT=null}}
-async function lerTela(sid){var c=$('tela');if(!c)return;try{var r=await fetch('/api/painel/terminal/tela?id='+encodeURIComponent(sid),{cache:'no-store',credentials:'same-origin'});var j=await r.json();c.textContent=r.ok?j.tela:(j.erro||('HTTP '+r.status));c.scrollTop=c.scrollHeight}catch(e){c.textContent='não consegui ler a tela: '+e.message}}
+async function lerTela(sid){var c=$('tela');if(!c)return;try{var r=await fetch('/api/painel/terminal/tela?id='+encodeURIComponent(sid),{cache:'no-store',credentials:'same-origin'});var j=await r.json();c.textContent=r.ok?j.tela:(j.erro||('HTTP '+r.status));c.scrollTop=c.scrollHeight}catch(e){c.textContent='nêo consegui ler a tela: '+e.message}}
 function ligarTela(sid){var c=$('tela');c.classList.remove('oculto');lerTela(sid);if(telaT)clearInterval(telaT);telaT=setInterval(function(){lerTela(sid)},2000)}
-async function enviar(sid,corpo){var m=$('aMsg');m.textContent='enviando…';try{var r=await fetch('/api/painel/terminal/enviar',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Painel':'1'},body:JSON.stringify(Object.assign({id:sid},corpo))});var j=await r.json();m.textContent=r.ok?'enviado às '+new Date().toLocaleTimeString('pt-BR'):('não foi: '+(j.erro||('HTTP '+r.status)));if(r.ok)setTimeout(function(){lerTela(sid)},600)}catch(e){m.textContent='não foi: '+e.message}}
+async function enviar(sid,corpo){var m=$('aMsg');m.textContent='enviando…';try{var r=await fetch('/api/painel/terminal/enviar',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Painel':'1'},body:JSON.stringify(Object.assign({id:sid},corpo))});var j=await r.json();m.textContent=r.ok?'enviado às '+new Date().toLocaleTimeString('pt-BR'):('nêo foi: '+(j.erro||('HTTP '+r.status)));if(r.ok)setTimeout(function(){lerTela(sid)},600)}catch(e){m.textContent='nêo foi: '+e.message}}
 document.addEventListener('click',function(ev){var b=ev.target.closest('#bTela,#bAssumir,[data-env]');if(!b)return;
   if(b.id==='bTela'){ligarTela(b.dataset.sid);b.disabled=true;b.textContent='🖥 Tela ao vivo (a cada 2 s)';return}
-  if(b.id==='bAssumir'){if(!confirmouAssumir&&!confirm('Assumir esta sessão? O que você digitar aqui vai direto para o Claude, que roda sem pedir permissão.'))return;confirmouAssumir=true;ligarTela(b.dataset.sid);$('assumir').classList.remove('oculto');$('assumir').dataset.sid=b.dataset.sid;var bt=$('bTela');if(bt){bt.disabled=true}b.disabled=true;b.textContent='⌨ Assumida';$('aTexto').focus();return}
+  if(b.id==='bAssumir'){if(!confirmouAssumir&&!confirm('Assumir esta sessêo? O que você digitar aqui vai direto para o Claude, que roda sem pedir permissêo.'))return;confirmouAssumir=true;ligarTela(b.dataset.sid);$('assumir').classList.remove('oculto');$('assumir').dataset.sid=b.dataset.sid;var bt=$('bTela');if(bt){bt.disabled=true}b.disabled=true;b.textContent='⌨ Assumida';$('aTexto').focus();return}
   var sid=$('assumir').dataset.sid;if(!sid)return;
   if(b.dataset.env==='texto'){var t=$('aTexto').value;if(!t.trim())return;enviar(sid,{texto:t});$('aTexto').value='';$('aTexto').focus();return}
   enviar(sid,{tecla:b.dataset.env})});
@@ -317,7 +317,7 @@ async function lerConv(sid){var c=$('conv');if(!c)return;try{var r=await fetch('
   if(!r.ok){c.innerHTML='<p class="sub">'+esc(j.erro||('HTTP '+r.status))+'</p>';return}
   var fim=c.scrollTop+c.clientHeight>=c.scrollHeight-30;
   c.innerHTML=(j.mensagens||[]).map(function(m){return'<div class="msg '+m.quem+'"><span>'+QUEM[m.quem]+(m.quando?' · '+hm(m.quando):'')+'</span><p>'+esc(m.texto)+'</p></div>'}).join('')||'<p class="sub">sem mensagens</p>';
-  if(fim)c.scrollTop=c.scrollHeight}catch(e){c.innerHTML='<p class="sub">não consegui ler: '+esc(e.message)+'</p>'}}
+  if(fim)c.scrollTop=c.scrollHeight}catch(e){c.innerHTML='<p class="sub">nêo consegui ler: '+esc(e.message)+'</p>'}}
 document.addEventListener('click',function(ev){var b=ev.target.closest('#bConv');if(!b)return;var c=$('conv');c.classList.remove('oculto');b.textContent='Atualizando a cada 5 s (só leitura)';b.disabled=true;lerConv(b.dataset.sid).then(function(){c.scrollTop=c.scrollHeight});if(convT)clearInterval(convT);convT=setInterval(function(){lerConv(b.dataset.sid)},5000)});
 $('fFechar').addEventListener('click',fecharDet);
 $('fFalar').addEventListener('click',function(){if(fTexto)falar(fTexto,'detalhe')});
@@ -330,15 +330,15 @@ function desenhar(){if(!D)return;var c=contagem(),sis=sistemas(),ordem={erro:0,a
   $('ver').textContent='v'+D.versao+' · leitura '+hm(D.gerado_em);
   $('subSis').textContent=c.total+' sistemas · '+c.ok+' ok'+(c.erros?' · '+plural(c.erros,'erro','erros'):'')+(c.avisos?' · '+plural(c.avisos,'aviso','avisos'):'');
   $('listaSis').innerHTML=sis.slice().sort(function(a,b){return ordem[a.estado]-ordem[b.estado]}).map(function(s){return'<li data-det="sis:'+s.nome+'" tabindex="0"><span class="ponto '+s.estado+'" aria-hidden="true"></span><span class="nome">'+esc(NOMES[s.nome])+'</span><span class="rot '+s.estado+'">'+ROT[s.estado]+'</span><span class="acao">'+esc(s.frase)+'</span></li>'}).join('');
-  $('listaSes').innerHTML=sesJ().map(function(t){var r=t.retrato||{},rec=Date.now()/1000-atS(t)<120;return'<li data-det="term:'+esc(t.session_id)+'" tabindex="0"><span class="ponto '+(rec?'rodando':'')+'" aria-hidden="true"></span><span class="nome">'+emoS(t)+' '+esc(projS(t))+(t.tmux?' · tmux':'')+'</span><span class="rot">'+(r.ctx_pct!=null?'ctx '+r.ctx_pct+'%':'')+'</span><span class="acao">'+esc(subS(t))+'</span></li>'}).join('')||'<li><span></span><span class="acao">nenhuma sessão aberta</span></li>';
+  $('listaSes').innerHTML=sesJ().map(function(t){var r=t.retrato||{},rec=Date.now()/1000-atS(t)<120;return'<li data-det="term:'+esc(t.session_id)+'" tabindex="0"><span class="ponto '+(rec?'rodando':'')+'" aria-hidden="true"></span><span class="nome">'+emoS(t)+' '+esc(projS(t))+(t.tmux?' · tmux':'')+'</span><span class="rot">'+(r.ctx_pct!=null?'ctx '+r.ctx_pct+'%':'')+'</span><span class="acao">'+esc(subS(t))+'</span></li>'}).join('')||'<li><span></span><span class="acao">nenhuma sessêo aberta</span></li>';
   var tm=(D.grupos.producao&&D.grupos.producao.dados&&D.grupos.producao.dados.timers)||[],agora=Date.now()/1000;
-  $('listaTim').innerHTML=tm.filter(function(t){return t.proxima&&t.proxima>agora-60}).sort(function(a,b){return a.proxima-b.proxima}).slice(0,8).map(function(t){return'<li data-det="sis:producao" tabindex="0"><span class="ponto info" aria-hidden="true"></span><span class="nome">'+esc(t.unidade)+'</span><span class="rot">'+hm(t.proxima)+'</span><span class="acao">última: '+esc(t.ultima?ha(t.ultima):'ainda não rodou')+'</span></li>'}).join('')||'<li><span></span><span class="acao">nenhum timer à vista</span></li>';
+  $('listaTim').innerHTML=tm.filter(function(t){return t.proxima&&t.proxima>agora-60}).sort(function(a,b){return a.proxima-b.proxima}).slice(0,8).map(function(t){return'<li data-det="sis:producao" tabindex="0"><span class="ponto info" aria-hidden="true"></span><span class="nome">'+esc(t.unidade)+'</span><span class="rot">'+hm(t.proxima)+'</span><span class="acao">última: '+esc(t.ultima?ha(t.ultima):'ainda nêo rodou')+'</span></li>'}).join('')||'<li><span></span><span class="acao">nenhum timer à vista</span></li>';
   var ult=(D.grupos.publicacao&&D.grupos.publicacao.dados&&D.grupos.publicacao.dados.ultimos)||[];
   $('listaPub').innerHTML=ult.slice(0,5).map(function(u,i){return'<li data-det="pub:'+i+'" tabindex="0"><span class="ponto" aria-hidden="true"></span><span class="nome" title="'+esc(u.titulo)+'">'+esc(u.titulo||u.video_id)+'</span><span class="rot">'+esc(u.canal)+'</span><span class="acao">'+ha(u.quando)+'</span></li>'}).join('')||'<li><span></span><span class="acao">nada publicado ainda</span></li>';
   var esp=esperando();$('subEsp').textContent=plural(c.abertos,'aberto','abertos')+' · '+plural(esp.length-c.abertos,'marcado','marcados')+' na tela';
   $('listaEsp').innerHTML=esp.map(function(x){var m=marcas[x.id];return'<li class="'+(m?'marcado':'')+'" data-det="esp:'+x.id+'" tabindex="0"><span class="ponto '+x.nivel+'" aria-hidden="true"></span><span class="titulo '+x.nivel+'">'+esc(x.texto)+'</span><span class="botoes">'+(m?'<span class="marca-tela">'+(m==='aprovado'?'Visto':'Depois')+' (só na tela)</span><button type="button" data-id="'+x.id+'" data-m="">Desfazer</button>':'<button type="button" data-id="'+x.id+'" data-m="aprovado">Visto</button><button type="button" data-id="'+x.id+'" data-m="depois">Depois</button>')+'</span></li>'}).join('')||'<li><span></span><span class="titulo">Nada esperando você.</span></li>';
   $('contas').innerHTML='<span class="'+(c.erros?'er':'')+'"><b>'+c.erros+'</b> erros</span><span class="al"><b>'+c.avisos+'</b> avisos</span><span><b>'+c.publicados+'</b> publicados hoje</span><span><b>'+c.ocupadas+'</b> vagas ocupadas</span>';
-  if(!falando&&partiu)$('status').textContent=c.erros?plural(c.erros,'erro','erros')+' pedindo atenção':c.avisos?plural(c.avisos,'aviso','avisos'):'tudo em ordem';
+  if(!falando&&partiu)$('status').textContent=c.erros?plural(c.erros,'erro','erros')+' pedindo atençêo':c.avisos?plural(c.avisos,'aviso','avisos'):'tudo em ordem';
   var sair=$('sair'),ss=D.sessao;if(sair)sair.hidden=!ss||ss.via!=='senha'}
 $('listaEsp').addEventListener('click',function(ev){var b=ev.target.closest('button[data-id]');if(!b)return;if(b.dataset.m)marcas[b.dataset.id]=b.dataset.m;else delete marcas[b.dataset.id];LS.set('jarvis.marcas',JSON.stringify(marcas));desenhar()});
 // ---------- fala ----------
@@ -362,7 +362,7 @@ var CMDS={
   status:function(){var s=sistemas().map(function(x){return NOMES[x.nome]+': '+x.frase}).slice(0,5).join('. ');falar('Status. '+s+'. Leitura '+ha(D.gerado_em)+'.','status')},
   espera:function(){var ab=esperando().filter(function(x){return!marcas[x.id]});if(!ab.length)return falar('Nada esperando você. Tudo marcado.','livre');
     falar(plural(ab.length,'coisa esperando','coisas esperando')+' você. '+ab.slice(0,3).map(function(x,i){return(i+1)+': '+x.texto}).join('. ')+'.','esperando você')},
-  modo:function(){var ms=['lista','icones','graficos'],m=ms[(ms.indexOf(MODO)+1)%3];trocarModo(m);falar('Visão: '+{lista:'lista',icones:'ícones',graficos:'gráficos'}[m]+'.','visão')},
+  modo:function(){var ms=['lista','icones','graficos'],m=ms[(ms.indexOf(MODO)+1)%3];trocarModo(m);falar('Visêo: '+{lista:'lista',icones:'ícones',graficos:'gráficos'}[m]+'.','visêo')},
   foco:function(){var on=document.body.classList.toggle('foco');$('bFoco').classList.toggle('on',on);$('bFoco').setAttribute('aria-pressed',String(on));falar(on?'Modo foco ligado. Escondi os painéis.':'Modo foco desligado.',on?'modo foco':'')}
 };
 document.querySelectorAll('.barra button').forEach(function(b){b.addEventListener('click',function(){if(D)CMDS[b.dataset.cmd]()})});
@@ -375,13 +375,13 @@ $('voz').addEventListener('click',function(){vozLigada=!vozLigada;pintarVoz();LS
 if(!window.speechSynthesis){vozLigada=false;$('voz').disabled=true}
 pintarVoz();
 // Alertas novos (depois da primeira leitura) viram fala, uma vez cada.
-function vozNovos(al){var novos=al.filter(function(a){return!falados[a.chave]});novos.forEach(function(a){falados[a.chave]=1});if(novos.length&&partiu)falar('Atenção. '+novos.slice(0,3).map(function(a){return a.texto}).join('. ')+'.','alerta novo')}
+function vozNovos(al){var novos=al.filter(function(a){return!falados[a.chave]});novos.forEach(function(a){falados[a.chave]=1});if(novos.length&&partiu)falar('Atençêo. '+novos.slice(0,3).map(function(a){return a.texto}).join('. ')+'.','alerta novo')}
 // ---------- dados ----------
 async function ler(){try{var r=await fetch('/api/painel',{cache:'no-store',credentials:'same-origin'});
   if(r.status===401){location.href='/login';return}
   if(!r.ok)throw new Error('HTTP '+r.status);D=await r.json();if(D&&D.tela&&D.tela.nome_falado)NOME=D.tela.nome_falado;
   if(primeira){(D.alertas||[]).forEach(function(a){falados[a.chave]=1});primeira=false}else vozNovos(D.alertas||[]);
-  desenhar()}catch(e){$('ver').textContent='sem conexão com o bot ('+e.message+') — tento de novo em 15 s'}}
+  desenhar()}catch(e){$('ver').textContent='sem conexêo com o bot ('+e.message+') — tento de novo em 15 s'}}
 // ---------- relógio ----------
 function relogio(){var d=new Date();$('relogio').textContent=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('data').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}
 relogio();setInterval(relogio,1000);
@@ -416,7 +416,7 @@ async function partida(){await ler();var c=D?contagem():null;
   else for(var i=0;i<linhas.length;i++){for(var j=0;j<=linhas[i].length;j++){pre.textContent=linhas.slice(0,i).join('\n')+(i?'\n':'')+linhas[i].slice(0,j);await espera(22)}await espera(380)}
   $('partida').classList.add('fim');document.body.classList.remove('partindo');partiu=true;
   var hs=decodeURIComponent(location.hash.slice(1));if(/^(sis|term):[\w-]+$/.test(hs))abrirDet(hs);
-  if(D)falar(saudacao()+', '+NOME+'. '+(c.erros?plural(c.erros,'erro pedindo','erros pedindo')+' atenção.':'Sistemas no ar.'),'online');
+  if(D)falar(saudacao()+', '+NOME+'. '+(c.erros?plural(c.erros,'erro pedindo','erros pedindo')+' atençêo.':'Sistemas no ar.'),'online');
   setInterval(ler,15000)}
 partida();
 })();`;
@@ -478,7 +478,7 @@ export const paginaJarvis = (titulo = 'de agentes'): string => `<!doctype html>
       <button type="button" data-cmd="status">Status<kbd>2</kbd></button>
       <button type="button" data-cmd="espera">O que espera<kbd>3</kbd></button>
       <button type="button" data-cmd="foco" id="bFoco" aria-pressed="false">Modo foco<kbd>4</kbd></button>
-      <button type="button" data-cmd="modo" id="bModo">Trocar visão<kbd>5</kbd></button>
+      <button type="button" data-cmd="modo" id="bModo">Trocar visêo<kbd>5</kbd></button>
     </div>
   </footer>
 </div>

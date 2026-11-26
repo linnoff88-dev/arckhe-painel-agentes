@@ -1,13 +1,13 @@
 // Rotas de leitura do painel. Chamadas pelo servidor (servidor-painel.ts) DEPOIS
-// da autenticação:
+// da autenticaçêo:
 //   GET  /api/painel                       todos os grupos + alertas
 //   GET  /api/painel/<grupo>               um grupo
 //   GET  /api/painel/alertas               só os alertas
-//   GET  /api/painel/terminal?id=&n=       conversa de uma sessão conhecida, só leitura
+//   GET  /api/painel/terminal?id=&n=       conversa de uma sessêo conhecida, só leitura
 //   GET  /api/painel/terminal/tela?id=     tela ao vivo (tmux do painel)
 //   GET  /api/painel/falha?bot=&id=        resultado completo de uma falha (aberto no clique)
 //   GET  /api/painel/chat?desde=           mensagens da conversa com o seu bot (se ligada)
-// No modo demonstração tudo sai de demo.ts: nenhum arquivo, comando ou rede é tocado.
+// No modo demonstraçêo tudo sai de demo.ts: nenhum arquivo, comando ou rede é tocado.
 import type { ServerResponse } from 'node:http';
 
 import { montarPainel, type Painel } from './agregador.js';
@@ -30,11 +30,11 @@ export function painelEmCache(d: DepsPainel): Promise<Painel> {
   return d.cache.obter('painel', 5000, async () => (d.demo ? painelDemo(d.agora(), d.versao, d.cfg) : montarPainel(d)));
 }
 
-const semTmux = (d: DepsPainel) => `esta sessão não está no tmux do painel (abra com: tmux -L ${d.cfg.assumir.tmux_servidor} new -s nome claude)`;
+const semTmux = (d: DepsPainel) => `esta sessêo nêo está no tmux do painel (abra com: tmux -L ${d.cfg.assumir.tmux_servidor} new -s nome claude)`;
 
 /** Envio do Assumir: acha o pane pelo id do corpo e digita. */
 export async function enviarComId(d: DepsPainel, bruto: string, quem: string) {
-  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstração: nada é digitado' } };
+  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstraçêo: nada é digitado' } };
   let id = '';
   try { id = String((JSON.parse(bruto || '{}') as { id?: unknown }).id ?? ''); } catch { return { status: 400, corpo: { erro: 'JSON inválido' } }; }
   if (!SID.test(id)) return { status: 400, corpo: { erro: 'id inválido' } };
@@ -61,7 +61,7 @@ export async function tratarPainel(res: ServerResponse, url: URL, d: DepsPainel)
     json(res, r.status, r.corpo); return true;
   }
   if (p === '/api/painel/terminal') {
-    // Conversa de uma sessão conhecida, SÓ LEITURA (últimas mensagens, segredos mascarados).
+    // Conversa de uma sessêo conhecida, SÓ LEITURA (últimas mensagens, segredos mascarados).
     const id = url.searchParams.get('id') ?? '';
     const n = Math.min(300, Math.max(10, Number(url.searchParams.get('n')) || 80));
     if (!SID.test(id)) { json(res, 400, { erro: 'id inválido' }); return true; }
@@ -69,9 +69,9 @@ export async function tratarPainel(res: ServerResponse, url: URL, d: DepsPainel)
     const painel = await painelEmCache(d);
     const t = painel.grupos.terminais.dados;
     const conhecida = [...(t?.vivos ?? []), ...(t?.interrompidos ?? [])].some((s) => s.session_id === id);
-    if (!conhecida) { json(res, 404, { erro: 'sessão desconhecida' }); return true; }
+    if (!conhecida) { json(res, 404, { erro: 'sessêo desconhecida' }); return true; }
     const arq = acharTranscript(d.cfg.terminais.projetos_claude, id);
-    if (!arq) { json(res, 404, { erro: 'conversa não encontrada' }); return true; }
+    if (!arq) { json(res, 404, { erro: 'conversa nêo encontrada' }); return true; }
     json(res, 200, { id, mensagens: lerConversa(lerFim(arq, 1_500_000) ?? '', n) });
     return true;
   }
@@ -82,7 +82,7 @@ export async function tratarPainel(res: ServerResponse, url: URL, d: DepsPainel)
     if (d.demo) { json(res, 200, falhaDemo(bot, id)); return true; }
     try {
       const f = await falhaCompleta(d.cfg.bots, bot, id);
-      if (f) json(res, 200, f); else json(res, 404, { erro: 'não achei esse job' });
+      if (f) json(res, 200, f); else json(res, 404, { erro: 'nêo achei esse job' });
     } catch (e) { json(res, 200, { erro: 'sem dados', detalhe: (e as Error).message }); }
     return true;
   }

@@ -1,6 +1,6 @@
-// Modo demonstração (PAINEL_DEMO=1): dados INVENTADOS e plausíveis para os 9
+// Modo demonstraçêo (PAINEL_DEMO=1): dados INVENTADOS e plausíveis para os 9
 // grupos, para dar print, gravar vídeo ou mostrar o painel sem expor nada da
-// máquina. Nenhum arquivo, comando ou rede é tocado. Os nomes são de mentira.
+// máquina. Nenhum arquivo, comando ou rede é tocado. Os nomes sêo de mentira.
 import { avaliarAlertas, type GruposColetados } from './alertas.js';
 import { montarEsperando, type Painel } from './agregador.js';
 import type { ConfigPainel } from './config.js';
@@ -47,16 +47,16 @@ export function sessoesDemo(agora: number) {
   return {
     vivos: [
       base(1, 'projeto-a', true, 'você no terminal (pts/1)', 95, 42, 'Opus', 'Ajusta o teste da fila e roda de novo', 'Pronto: os 12 testes passam.', '%1'),
-      base(2, 'site-exemplo', true, 'você no terminal (pts/2)', 30, 71, 'Sonnet', 'Troca a cor do botão de entrar', 'Troquei e conferi no celular.', null),
+      base(2, 'site-exemplo', true, 'você no terminal (pts/2)', 30, 71, 'Sonnet', 'Troca a cor do botêo de entrar', 'Troquei e conferi no celular.', null),
       base(3, 'robo-diario', false, 'timer robo-diario', 12, 18, 'Sonnet', 'Gere o resumo do dia a partir das notas', 'Resumo gravado em saida/hoje.md', '%3'),
       base(4, 'relatorio-semanal', false, 'bot de tarefas', 48, 88, 'Opus', 'Monte o relatório da semana com os números', 'Faltam os dados de domingo; esperando.', null),
       base(5, 'notas', true, 'você no terminal (SSH) (pts/5)', 210, 9, 'Haiku', 'Lista o que ficou pendente ontem', '3 itens pendentes, todos anotados.', '%5'),
-      base(6, 'traducoes', false, 'outra sessão do Claude (processo 40001)', 6, 33, 'Sonnet', 'Traduza o capítulo 2 para o inglês', 'Capítulo 2 traduzido (14 parágrafos).', null),
+      base(6, 'traducoes', false, 'outra sessêo do Claude (processo 40001)', 6, 33, 'Sonnet', 'Traduza o capítulo 2 para o inglês', 'Capítulo 2 traduzido (14 parágrafos).', null),
     ],
     interrompidos: [
       { session_id: SID(9), pid: null, cwd: '~/projetos/projeto-b', projeto: 'projeto-b', inicio: agora - 26 * H, tipo: 'interativo', tty: null,
         origem: { tipo: 'fisica' as const, quem: 'terminal (processo já fechado)', unidade: null, cadeia: [] }, entrada: 'cli', retrato: null, processo: null,
-        transcript: { ultima_atividade: agora - 25 * H, tamanho_mb: 3.4, ultimo_pedido: 'Continua a migração do banco', ultima_resposta: 'Migração na tabela 3 de 5…', modelo: 'Opus' }, tmux: null },
+        transcript: { ultima_atividade: agora - 25 * H, tamanho_mb: 3.4, ultimo_pedido: 'Continua a migraçêo do banco', ultima_resposta: 'Migraçêo na tabela 3 de 5…', modelo: 'Opus' }, tmux: null },
     ],
   };
 }
@@ -108,14 +108,14 @@ export function painelDemo(agora: number, versao: string, cfg: ConfigPainel): Pa
   const ultimos = [up(1, 'canal-principal', 'Como organizar agentes em 5 minutos', 31), up(3, 'canal-cortes', 'Corte: o erro mais comum com filas', 30), up(5, 'canal-principal', 'Painel de agentes: tour completo', 29), up(26, 'canal-cortes', 'Corte: senha forte em 1 comando', 28), up(50, 'canal-principal', 'Três jeitos de vigiar um timer', 27)];
   const filas: Fila[] = [
     fila('fila-videos', 'Fila de vídeos', '~/filas/videos.json', 'timer fila-videos: 9, 13 e 18 h', [
-      item('v-12', 'Tour do painel (versão curta)', 'publicando', agora - 5 * M, { canal: 'canal-principal', tentativas: 1 }),
+      item('v-12', 'Tour do painel (versêo curta)', 'publicando', agora - 5 * M, { canal: 'canal-principal', tentativas: 1 }),
       item('v-13', 'Filas sem dor de cabeça', 'erro', agora - 3 * H, { canal: 'canal-cortes', tentativas: 3, erro: 'envio recusado: título acima de 100 caracteres' }),
       item('v-14', 'Como ler os alertas', 'pendente', agora + 4 * H, { canal: 'canal-principal' }),
       item('v-15', 'Vagas de GPU explicadas', 'pendente', agora + 9 * H, { canal: 'canal-cortes' }),
-      item('v-11', 'Assumir uma sessão com segurança', 'feito', agora - 22 * H, { canal: 'canal-principal' }),
+      item('v-11', 'Assumir uma sessêo com segurança', 'feito', agora - 22 * H, { canal: 'canal-principal' }),
       item('v-10', 'O modo Jarvis', 'feito', agora - 46 * H, { canal: 'canal-principal' }),
     ]),
-    fila('fila-posts', 'Posts agendados', '~/filas/posts.txt', 'à mão, sem timer', [
+    fila('fila-posts', 'Posts agendados', '~/filas/posts.txt', 'à mêo, sem timer', [
       item('post-semana', 'post-semana', 'pendente', null), item('post-dica-3', 'post-dica-3', 'pendente', null),
     ]),
     fila('esperas', 'Esperas longas', '~/filas/esperas.json', 'vigia de esperas: a cada 5 min', [
@@ -152,7 +152,7 @@ export function painelDemo(agora: number, versao: string, cfg: ConfigPainel): Pa
       { classe: 'claude', vagas: 4, teto: 6, ocupadas: 3, dono: 'robo-diario, bot-tarefas', desde: null, esperando: 0 },
       { classe: 'codex', vagas: 2, teto: 3, ocupadas: 0, dono: null, desde: null, esperando: 0 },
     ],
-    pode_mudar: false, motivo_so_leitura: 'modo demonstração', dica: 'no terminal: vagas <classe> <n>',
+    pode_mudar: false, motivo_so_leitura: 'modo demonstraçêo', dica: 'no terminal: vagas <classe> <n>',
     internas: { 'bot-atendimento': { mensagens: 2, arquivos: 1 } },
   };
 
@@ -196,10 +196,10 @@ export function conversaDemo(id: string, agora: number): Mensagem[] {
 
 /** Tela de terminal inventada (aba Terminal). */
 export function telaDemo(id: string): string {
-  return [`$ claude   # sessão ${id.slice(-4)} (demonstração)`, '', '> Ajusta o teste da fila e roda de novo', '', '● Bash(npm test)', '  ⎿  Test Files 7 passed (7)', '     Tests 58 passed (58)', '', '● Pronto: os 12 testes passam.', '', '> _'].join('\n');
+  return [`$ claude   # sessêo ${id.slice(-4)} (demonstraçêo)`, '', '> Ajusta o teste da fila e roda de novo', '', '● Bash(npm test)', '  ⎿  Test Files 7 passed (7)', '     Tests 58 passed (58)', '', '● Pronto: os 12 testes passam.', '', '> _'].join('\n');
 }
 
-/** Falha inventada (botão "ver resultado completo"). */
+/** Falha inventada (botêo "ver resultado completo"). */
 export function falhaDemo(bot: string, id: number): Record<string, unknown> {
   return { id, bot, status: 'failed', tarefa: 'responder', erro: 'tempo esgotado ao chamar o modelo (60 s)\n  em chamarModelo (fila.js:88)', resultado: '(sem resultado: o job falhou antes de responder)' };
 }

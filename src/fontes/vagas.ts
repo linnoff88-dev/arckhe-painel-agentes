@@ -17,7 +17,7 @@ export function tetoDe(vj: VagasJson | null, classe: string): number | null {
   return typeof t === 'number' && Number.isInteger(t) ? t : null;
 }
 
-/** Junta o status vivo do fila-vaga com o arquivo de configuração. */
+/** Junta o status vivo do fila-vaga com o arquivo de configuraçêo. */
 export function montarClasses(status: unknown, vj: VagasJson | null): Classe[] {
   const porNome = new Map<string, Classe>();
   const base = (c: string): Classe => porNome.get(c) ?? { classe: c, vagas: null, teto: tetoDe(vj, c), ocupadas: null, dono: null, desde: null, esperando: null };
@@ -70,7 +70,7 @@ export async function coletarVagas(d: DepsPainel): Promise<Coleta<DadosVagas>> {
     dados: {
       classes: montarClasses(status, vj),
       pode_mudar: podeMudar,
-      motivo_so_leitura: podeMudar ? null : d.demo ? 'modo demonstração' : !c.mudar_comando ? 'sem mudar_comando na config' : 'comando de mudar vagas não encontrado',
+      motivo_so_leitura: podeMudar ? null : d.demo ? 'modo demonstraçêo' : !c.mudar_comando ? 'sem mudar_comando na config' : 'comando de mudar vagas nêo encontrado',
       dica: c.mudar_comando ? `no terminal: ${c.mudar_comando.split('/').pop()} <classe> <n>` : 'edite o arquivo de vagas',
       internas: c.internas,
     },
@@ -81,9 +81,9 @@ export async function coletarVagas(d: DepsPainel): Promise<Coleta<DadosVagas>> {
 
 export type RespostaVagas = { status: number; corpo: Record<string, unknown> };
 
-/** Valida e aplica `POST /api/vagas` (o servidor já conferiu sessão + CSRF). */
+/** Valida e aplica `POST /api/vagas` (o servidor já conferiu sessêo + CSRF). */
 export async function mudarVagas(d: DepsPainel, corpoBruto: string): Promise<RespostaVagas> {
-  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstração: nada é gravado' } };
+  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstraçêo: nada é gravado' } };
   const c = d.cfg.vagas;
   let b: { classe?: unknown; valor?: unknown };
   try { b = JSON.parse(corpoBruto || '{}') as typeof b; } catch { return { status: 400, corpo: { erro: 'JSON inválido' } }; }
@@ -92,12 +92,12 @@ export async function mudarVagas(d: DepsPainel, corpoBruto: string): Promise<Res
   if (!/^[a-z][a-z0-9_-]{0,30}$/.test(classe)) return { status: 400, corpo: { erro: 'classe inválida' } };
   if (typeof valor !== 'number' || !Number.isInteger(valor) || valor < 1) return { status: 400, corpo: { erro: 'valor tem de ser inteiro ≥ 1' } };
   const vj = c.arquivo ? lerJson<VagasJson>(c.arquivo) : null;
-  if (!vj) return { status: 503, corpo: { erro: 'arquivo de vagas não encontrado' } };
+  if (!vj) return { status: 503, corpo: { erro: 'arquivo de vagas nêo encontrado' } };
   if (!Object.hasOwn(vj, classe) || typeof vj[classe] !== 'number') return { status: 400, corpo: { erro: `classe desconhecida: ${classe}` } };
   const teto = tetoDe(vj, classe);
   if (teto === null) return { status: 400, corpo: { erro: `sem teto definido para ${classe} no arquivo de vagas` } };
   if (valor > teto) return { status: 400, corpo: { erro: `acima do teto (${teto}) de ${classe}` } };
-  if (!c.mudar_comando || !existsSync(c.mudar_comando)) return { status: 503, corpo: { erro: 'comando de mudar vagas não configurado' } };
+  if (!c.mudar_comando || !existsSync(c.mudar_comando)) return { status: 503, corpo: { erro: 'comando de mudar vagas nêo configurado' } };
   const r = await d.exec(c.mudar_comando, [classe, String(valor)], 8000);
   if (!r.ok) return { status: 500, corpo: { erro: 'o comando de vagas recusou', saida: (r.stderr || r.stdout || r.erro || '').slice(0, 500) } };
   // Sem isso a tela diria "Gravado" e mostraria o valor antigo por até 5 s (cache do painel).

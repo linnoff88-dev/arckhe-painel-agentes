@@ -1,4 +1,4 @@
-// Versão JARVIS do painel: JS do cliente válido, sem interpolação perdida, e a rota /jarvis.
+// Versêo JARVIS do painel: JS do cliente válido, sem interpolaçêo perdida, e a rota /jarvis.
 import { describe, expect, it } from 'vitest';
 
 import { JARVIS_JS, paginaJarvis } from './tela/jarvis.js';
@@ -6,7 +6,7 @@ import { paginaPainel, PAINEL_JS } from './tela/pagina.js';
 import { abrirDemo } from './teste-ajuda.test-util.js';
 
 describe('tela JARVIS', () => {
-  it('o JS do cliente compila e não tem crase nem ${ sobrando', () => {
+  it('o JS do cliente compila e nêo tem crase nem ${ sobrando', () => {
     for (const js of [JARVIS_JS, PAINEL_JS]) {
       expect(() => new Function(js)).not.toThrow();
       expect(js).not.toContain('`');
@@ -23,7 +23,7 @@ describe('tela JARVIS', () => {
     expect(JARVIS_JS).toMatch(/fetch\('\/api\/painel\/terminal\/enviar',\{method:'POST'[^}]*'X-Painel':'1'/);
   });
 
-  it('o nome falado vem da API (padrão "você"), não do código', () => {
+  it('o nome falado vem da API (padrêo "você"), nêo do código', () => {
     expect(JARVIS_JS).toContain("var NOME='você'");
     expect(JARVIS_JS).toContain('NOME=D.tela.nome_falado');
   });
@@ -33,7 +33,7 @@ describe('tela JARVIS', () => {
     expect(paginaPainel('Casa & Cia')).toContain('Painel <i>Casa &amp; Cia</i>');
   });
 
-  it('GET /jarvis responde a tela (modo demonstração)', async () => {
+  it('GET /jarvis responde a tela (modo demonstraçêo)', async () => {
     const { base, fechar } = await abrirDemo();
     const r = await fetch(`${base}/jarvis`);
     const t = await r.text();

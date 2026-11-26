@@ -43,8 +43,8 @@ que ya está en la máquina. Inspirado en el panel de INEMA.
 | Esperando você (Esperándote) | fallas, ejecuciones atascadas, esperas que superaron el límite, terminales interrumpidas, avisos con plazo, tus pendientes | reúne los otros grupos + archivo de pendientes |
 | Máquina (Máquina) | memoria (y caché del disco), disco, carga, reinicios, GPU sin memoria | `/proc`, `statfs`, `journalctl` |
 | Bots (Bots) | servicios de systemd y, de cada base de datos SQLite, en ejecución / en cola / fallas en 24 h | `systemctl --user`, bases de datos de la configuración (solo lectura) |
-| Produção (Producción) | ejecuciones del día, atascadas (> 90 min), fallas, esperas largas, próximos temporizadores | `rodadas.jsonl`, archivo de esperas, `systemctl --user list-timers` |
-| Publicação (Publicación) | envíos de hoy y de la semana por canal y **las colas elemento por elemento** | historial JSONL + colas de la configuración |
+| Produçêo (Producción) | ejecuciones del día, atascadas (> 90 min), fallas, esperas largas, próximos temporizadores | `rodadas.jsonl`, archivo de esperas, `systemctl --user list-timers` |
+| Publicaçêo (Publicación) | envíos de hoy y de la semana por canal y **las colas elemento por elemento** | historial JSONL + colas de la configuración |
 | Créditos e logins (Créditos e inicios de sesión) | % de los límites de Claude y Codex y avisos manuales con plazo | JSON de tu statusline, `~/.codex/sessions`, `avisos.json` |
 | Sites (Sitios) | si cada sitio respondió y en cuánto tiempo (1 GET cada 5 min, solo con el panel abierto) | lista de la configuración |
 | Vagas (Tareas) | cuántas tareas pesadas pueden ejecutarse juntas por clase (gpu, render…) y quién ocupa cada lugar | archivo de tareas + comando de estado (opcionales) |

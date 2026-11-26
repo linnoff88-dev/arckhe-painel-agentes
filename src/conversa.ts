@@ -1,7 +1,7 @@
-// Conversar com um bot seu pelo painel (gaveta "Conversar"). DESLIGADO por padrão:
+// Conversar com um bot seu pelo painel (gaveta "Conversar"). DESLIGADO por padrêo:
 // só com PAINEL_CHAT=1 E `chat.bot.url` na config. O painel faz POST {texto} nessa
 // URL e mostra as `respostas` (lista de textos) que ela devolver. Se o seu bot
-// roda um agente com permissão total, quem escreve aqui manda nele — por isso
+// roda um agente com permissêo total, quem escreve aqui manda nele — por isso
 // fica desligado, com log (só o início do texto, mascarado) e o mesmo CSRF do Assumir.
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -39,7 +39,7 @@ export class Conversa {
       } catch { /* log é extra */ }
     }
     this.entrar(texto).then((rs) => { for (const r of rs) if (String(r).trim()) this.guardar('bot', r); },
-      (e) => { this.guardar('bot', `(o bot não respondeu: ${(e as Error).message})`); });
+      (e) => { this.guardar('bot', `(o bot nêo respondeu: ${(e as Error).message})`); });
     return { status: 200, corpo: { ok: true, n: m.n } };
   }
 

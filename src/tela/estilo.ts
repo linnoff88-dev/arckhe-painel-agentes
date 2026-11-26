@@ -1,4 +1,4 @@
-// CSS do painel (preto #0c0c10, amarelo #FACC15 só como marca/seleção,
+// CSS do painel (preto #0c0c10, amarelo #FACC15 só como marca/seleçêo,
 // títulos Sora, corpo Inter). Feito para TV 1920×1080 sem rolagem e celular em
 // uma coluna. Estado nunca só por cor: sempre com palavra ou símbolo junto.
 export const PAINEL_CSS = String.raw`
@@ -46,7 +46,7 @@ a{color:var(--txt)}
 .tcard .img{height:70px;display:grid;place-items:center;font:700 2rem Sora,sans-serif;color:#0c0c10}
 .tcard .txt{padding:.5rem .6rem}
 .term:hover,.tic:hover,.tcard:hover{border-color:var(--amb)}
-/* Quadro de terminais na visão geral: todas as sessões, rolando dentro do quadro, em colunas. */
+/* Quadro de terminais na visêo geral: todas as sessões, rolando dentro do quadro, em colunas. */
 .terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 1.2rem}
 .t-terminais .corpo{overflow-y:auto;scrollbar-width:thin;padding-right:.3rem}
 .t-terminais .tcard{display:flex}
@@ -93,7 +93,7 @@ body.organizando .grade .tile *{pointer-events:none}
 .faixa .lista span{white-space:nowrap}
 .faixa .calmo{color:var(--mut);font-size:1.02rem;padding-top:.15rem}
 
-/* Grade da visão geral: 4 colunas × 3 linhas na TV. */
+/* Grade da visêo geral: 4 colunas × 3 linhas na TV. */
 .grade{display:grid;gap:var(--gap);min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));
   grid-template-areas:"esp maq bot pro" "esp pub cre sit" "vag ter ter ter"}
 .t-esperando{grid-area:esp}.t-maquina{grid-area:maq}.t-bots{grid-area:bot}.t-producao{grid-area:pro}

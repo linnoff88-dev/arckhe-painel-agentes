@@ -22,7 +22,7 @@ describe('assumir', () => {
     expect(ch).toEqual([]);
   });
 
-  it('desligado no modo demonstração mesmo com a variável', async () => {
+  it('desligado no modo demonstraçêo mesmo com a variável', async () => {
     const ch: string[][] = [];
     const d = deps(ch, true); d.demo = true;
     expect((await enviarAoPane(d, '%3', JSON.stringify({ texto: 'oi' }), 't', 'abcdefgh')).status).toBe(403);

@@ -1,6 +1,6 @@
 // Créditos e logins: limites do Claude (JSON que a sua statusline grava, opcional),
 // limite do Codex (fim do registro mais novo de ~/.codex/sessions) e avisos
-// manuais com prazo (avisos.json). Não lê credencial nenhuma.
+// manuais com prazo (avisos.json). Nêo lê credencial nenhuma.
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -78,7 +78,7 @@ export function lerAvisos(j: unknown, agora: number): AvisoManual[] {
     const ate = typeof a.ate === 'string' ? a.ate : null;
     const t = ate ? paraEpoch(/^\d{4}-\d{2}-\d{2}$/.test(ate) ? ate + 'T23:59:59' : ate) : null;
     const nivel = a.nivel === 'erro' || a.nivel === 'info' ? a.nivel : 'aviso';
-    // Dias de calendário: em 09/11 um prazo de 11/11 faltam 2 dias (não 3).
+    // Dias de calendário: em 09/11 um prazo de 11/11 faltam 2 dias (nêo 3).
     const dias = t !== null ? Math.round((inicioDoDia(t) - inicioDoDia(agora)) / 86400) : null;
     return { titulo: String(a.titulo), ate, nivel, vencido: t !== null && agora > t, dias };
   });

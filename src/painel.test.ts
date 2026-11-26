@@ -30,7 +30,7 @@ try { createRequire(import.meta.url)('better-sqlite3'); } catch { temSqlite = fa
 afterAll(() => fecharBancos());
 
 describe('config', () => {
-  it('vazia não quebra: tudo opcional, padrões seguros', () => {
+  it('vazia nêo quebra: tudo opcional, padrões seguros', () => {
     const c = normalizarConfig({}, '/casa');
     expect(c.porta).toBe(3143);
     expect(c.bind).toBe('127.0.0.1');
@@ -41,7 +41,7 @@ describe('config', () => {
     expect(c.bots).toEqual([]);
     expect(c.terminais.sessoes_claude).toBe('/casa/.claude/sessions');
   });
-  it('lixo na config é ignorado; ~ expande; tabela e tmux inseguros caem no padrão', () => {
+  it('lixo na config é ignorado; ~ expande; tabela e tmux inseguros caem no padrêo', () => {
     const c = normalizarConfig({ bots: [{ nome: 'a', banco: '~/a.db', tabela: 'jobs; DROP' }, { nome: 'sem-banco' }], sites: ['ftp://x', 'https://ok.exemplo.com', 3], assumir: { tmux_servidor: 'a b;c' }, publicacao: { filas: [{ arquivo: '~/f.txt', formato: 'txt' }, { nome: 'sem arquivo' }] }, chat: { bot: { url: 'javascript:x' } } }, '/casa');
     expect(c.bots).toEqual([{ nome: 'a', banco: '/casa/a.db', tabela: 'jobs' }]);
     expect(c.sites).toEqual(['https://ok.exemplo.com']);
@@ -53,7 +53,7 @@ describe('config', () => {
 });
 
 describe('agregador', () => {
-  it('config vazia: os 9 grupos respondem, os opcionais ficam "não configurado" e nada vira alerta', async () => {
+  it('config vazia: os 9 grupos respondem, os opcionais ficam "nêo configurado" e nada vira alerta', async () => {
     const d = depsTeste({ terminais: { sessoes_claude: null }, creditos: { sessoes_codex: null, avisos: null } }, { agora: () => AGORA });
     const p = await montarPainel(d);
     expect(Object.keys(p.grupos).sort()).toEqual(GRUPOS);
@@ -75,8 +75,8 @@ describe('agregador', () => {
   });
 });
 
-describe('modo demonstração', () => {
-  it('todos os 9 grupos com dados inventados, sem "não configurado" e com alertas para mostrar', () => {
+describe('modo demonstraçêo', () => {
+  it('todos os 9 grupos com dados inventados, sem "nêo configurado" e com alertas para mostrar', () => {
     const p = painelDemo(AGORA, 't', normalizarConfig({}));
     expect(Object.keys(p.grupos).sort()).toEqual(GRUPOS);
     for (const [n, g] of Object.entries(p.grupos)) { expect(g.ok, n).toBe(true); expect(g.nao_configurado, n).toBeUndefined(); expect(g.dados, n).toBeTruthy(); }
@@ -158,7 +158,7 @@ function gruposBase(): GruposColetados {
 }
 
 describe('regras de alerta', () => {
-  it('tudo normal = nenhum alerta (GPU antiga, serviço desconhecido e limite 50% não alertam)', () => {
+  it('tudo normal = nenhum alerta (GPU antiga, serviço desconhecido e limite 50% nêo alertam)', () => {
     expect(avaliarAlertas(gruposBase(), AGORA)).toEqual([]);
   });
 
@@ -181,7 +181,7 @@ describe('regras de alerta', () => {
       'site-fora:loja.exemplo.com', 'terminal-interrompido:s1',
     ].sort());
     expect(al.find((a) => a.chave === 'gpu:oom')?.texto).toMatch(/cache de disco/);
-    // Com limite de memória menor na config, 0,5 GB não alerta.
+    // Com limite de memória menor na config, 0,5 GB nêo alerta.
     expect(avaliarAlertas(g as unknown as GruposColetados, AGORA, { memoriaGb: 0.25 }).some((a) => a.chave === 'memoria:baixa')).toBe(false);
     (g.maquina.dados.disco as { usado_pct: number }).usado_pct = 95;
     expect(avaliarAlertas(g as unknown as GruposColetados, AGORA).filter((a) => a.chave === 'disco:raiz')).toHaveLength(1);

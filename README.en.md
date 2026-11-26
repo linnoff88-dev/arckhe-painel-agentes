@@ -43,8 +43,8 @@ what is already on the machine. Inspired by the INEMA dashboard.
 | Esperando você (Waiting for you) | failures, stuck runs, waits past their limit, interrupted terminals, deadline alerts, your pending items | combines the other groups + pending-items file |
 | Máquina (Machine) | memory (and disk cache), disk, load, reboots, GPU out of memory | `/proc`, `statfs`, `journalctl` |
 | Bots (Bots) | systemd services and, for each SQLite database, running / queued / failures in the last 24 h | `systemctl --user`, config databases (read-only) |
-| Produção (Production) | today's runs, stuck runs (> 90 min), failures, long waits, upcoming timers | `rodadas.jsonl`, waits file, `systemctl --user list-timers` |
-| Publicação (Publishing) | today's and this week's sends by channel and **queues item by item** | JSONL history + config queues |
+| Produçêo (Production) | today's runs, stuck runs (> 90 min), failures, long waits, upcoming timers | `rodadas.jsonl`, waits file, `systemctl --user list-timers` |
+| Publicaçêo (Publishing) | today's and this week's sends by channel and **queues item by item** | JSONL history + config queues |
 | Créditos e logins (Credits and logins) | % of Claude and Codex limits and manual deadline alerts | your statusline JSON, `~/.codex/sessions`, `avisos.json` |
 | Sites (Sites) | whether each site responded and how long it took (1 GET every 5 min, only while the dashboard is open) | config list |
 | Vagas (Slots) | how many heavy jobs can run at once per class (gpu, render…) and what is occupying them | slots file + status command (optional) |

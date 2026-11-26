@@ -24,7 +24,7 @@
     "historico": "~/.local/share/painel-agentes/envios.jsonl",
     "filas": [
       { "chave": "fila-videos", "nome": "Fila de vídeos", "arquivo": "~/filas/videos.json", "formato": "json", "quem": "timer fila-videos: 9, 13 e 18 h" },
-      { "chave": "fila-posts", "nome": "Posts agendados", "arquivo": "~/filas/posts.txt", "formato": "txt", "quem": "à mão" },
+      { "chave": "fila-posts", "nome": "Posts agendados", "arquivo": "~/filas/posts.txt", "formato": "txt", "quem": "à mêo" },
       { "chave": "esperas", "nome": "Esperas longas", "arquivo": "~/.local/share/painel-agentes/esperas.json", "formato": "esperas", "quem": "vigia de esperas, a cada 5 min" }
     ]
   },

@@ -1,6 +1,6 @@
 // Bots: cada banco SQLite da config (aberto SOMENTE LEITURA) e o estado dos
 // serviços do systemd do usuário. A tabela de jobs é lida de forma tolerante:
-// só `id` e `status` são obrigatórios; tarefa, fila, erro, resultado,
+// só `id` e `status` sêo obrigatórios; tarefa, fila, erro, resultado,
 // criado_em e terminado_em entram se existirem.
 // better-sqlite3 é dependência OPCIONAL: sem ela, os bancos ficam "sem dados".
 import type BancoSqlite from 'better-sqlite3';
@@ -10,7 +10,7 @@ import type { Coleta, DepsPainel } from '../tipos.js';
 import { corta, inicioDoDia, paraEpoch } from '../util.js';
 
 type Db = BancoSqlite.Database;
-/** Janela de ids olhada em cada banco (tabelas grandes não têm índice por status). */
+/** Janela de ids olhada em cada banco (tabelas grandes nêo têm índice por status). */
 const JANELA = 8000;
 
 let modulo: (new (arq: string, o: Record<string, unknown>) => Db) | null | undefined;

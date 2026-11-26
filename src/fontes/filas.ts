@@ -1,4 +1,4 @@
-// Filas de publicação e de espera, item por item, num formato só (só leitura).
+// Filas de publicaçêo e de espera, item por item, num formato só (só leitura).
 // Cada sistema guarda a fila do seu jeito (estado/status, JSON/txt/marcador); aqui tudo vira
 // { fila, id, nome, estado ∈ pendente|publicando|feito|erro|retirado, canal, quando, tentativas, erro }.
 import { readFileSync } from 'node:fs';
@@ -21,7 +21,7 @@ const MAPA: Record<string, EstadoItem> = {
 export const normalizar = (s: unknown): EstadoItem => MAPA[String(s ?? '').toLowerCase()] ?? 'pendente';
 
 const ORDEM: Record<EstadoItem, number> = { publicando: 0, erro: 1, pendente: 2, retirado: 3, feito: 4 };
-/** Itens que importam: tudo que não está feito/retirado + os 5 feitos mais recentes. */
+/** Itens que importam: tudo que nêo está feito/retirado + os 5 feitos mais recentes. */
 const MAX_FEITOS = 5;
 
 function montar(chave: string, nome: string, onde: string, quem: string, itens: ItemFila[], problema: string | null = null): Fila {
@@ -54,7 +54,7 @@ export function itensJson(bruto: unknown): ItemFila[] | null {
   });
 }
 
-/** Fila em texto: um item por linha (linha com # é comentário); a linha some quando o item sai, então tudo é pendente. */
+/** Fila em texto: um item por linha (linha com # é comentário); a linha some quando o item sai, entêo tudo é pendente. */
 export function itensTxt(texto: string): ItemFila[] {
   return texto.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => ({
     id: basename(l), nome: basename(l), estado: 'pendente' as const, original: 'na lista', canal: null, quando: null, tentativas: null, erro: null, arquivo: null,
@@ -64,8 +64,8 @@ export function itensTxt(texto: string): ItemFila[] {
 /** Arquivo de esperas (dict por id: {estado, desde, inicio, fim, resultado}). Arquivo vazio = problema: quem lê a lista para. */
 export function itensEsperas(cam: string): { itens: ItemFila[]; problema: string | null } {
   let bruto = '';
-  try { bruto = readFileSync(cam, 'utf8'); } catch { return { itens: [], problema: 'arquivo não encontrado' }; }
-  if (!bruto.trim()) return { itens: [], problema: 'arquivo VAZIO — quem lê esta lista não consegue seguir' };
+  try { bruto = readFileSync(cam, 'utf8'); } catch { return { itens: [], problema: 'arquivo nêo encontrado' }; }
+  if (!bruto.trim()) return { itens: [], problema: 'arquivo VAZIO — quem lê esta lista nêo consegue seguir' };
   let d: Record<string, Record<string, unknown>>;
   try { d = JSON.parse(bruto); } catch { return { itens: [], problema: 'arquivo corrompido' }; }
   if (!d || typeof d !== 'object' || Array.isArray(d)) return { itens: [], problema: 'arquivo corrompido' };
@@ -83,11 +83,11 @@ export function coletarFilas(d: DepsPainel): Fila[] {
   for (const f of d.cfg.publicacao.filas) {
     if (f.formato === 'json') {
       const it = itensJson(lerJson(f.arquivo));
-      filas.push(montar(f.chave, f.nome, f.arquivo, f.quem, it ?? [], it ? null : 'arquivo da fila não encontrado ou ilegível'));
+      filas.push(montar(f.chave, f.nome, f.arquivo, f.quem, it ?? [], it ? null : 'arquivo da fila nêo encontrado ou ilegível'));
     } else if (f.formato === 'txt') {
       let t: string | null = null;
       try { t = readFileSync(f.arquivo, 'utf8'); } catch { /* ausente */ }
-      filas.push(montar(f.chave, f.nome, f.arquivo, f.quem, t === null ? [] : itensTxt(t), t === null ? 'arquivo não encontrado' : null));
+      filas.push(montar(f.chave, f.nome, f.arquivo, f.quem, t === null ? [] : itensTxt(t), t === null ? 'arquivo nêo encontrado' : null));
     } else {
       const e = itensEsperas(f.arquivo);
       filas.push(montar(f.chave, f.nome, f.arquivo, f.quem, e.itens, e.problema));

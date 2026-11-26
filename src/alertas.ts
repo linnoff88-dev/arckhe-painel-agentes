@@ -2,7 +2,7 @@
 // coletados e devolve alertas com chave estável `regra:sujeito` (a voz da tela
 // deduplica por ela). Fonte ausente nunca dispara alerta.
 //
-// Janelas escolhidas para a TV não nascer vermelha com o histórico:
+// Janelas escolhidas para a TV nêo nascer vermelha com o histórico:
 //   job/rodada falhou → últimas 24 h · fila com erro → item com data nas últimas 48 h
 //   reinício → últimas 6 h · erro de memória da GPU → última hora.
 import type { AlertaPainel, Grupo, NomeGrupo } from './tipos.js';
@@ -61,7 +61,7 @@ export const REGRAS: Regra[] = [
   { id: 'rodada-falhou', grupo: 'producao', avaliar: (g) => (g.producao.dados?.falhas ?? [])
     .map((r) => ({ chave: `rodada-falhou:${r.unidade}:${r.edicao ?? r.fim}`, nivel: 'erro' as const, texto: `Rodada ${r.unidade} falhou às ${hora(r.fim)}${r.motivo ? ': ' + r.motivo : ''}` })) },
   { id: 'rodada-presa', grupo: 'producao', avaliar: (g) => (g.producao.dados?.presas ?? [])
-    .map((r) => ({ chave: `rodada-presa:${r.unidade}:${r.inicio}`, nivel: 'erro' as const, texto: `Rodada ${r.unidade} começou às ${hora(r.inicio)} e não terminou` })) },
+    .map((r) => ({ chave: `rodada-presa:${r.unidade}:${r.inicio}`, nivel: 'erro' as const, texto: `Rodada ${r.unidade} começou às ${hora(r.inicio)} e nêo terminou` })) },
   { id: 'espera', grupo: 'producao', avaliar: (g) => (g.producao.dados?.esperas ?? [])
     .filter((e) => e.passou_teto || (e.estado === 'falhou' && e.recente))
     .map((e) => ({ chave: `espera:${e.chave}:${e.estado}`, nivel: 'aviso' as const, texto: e.estado === 'falhou' ? `Espera ${e.chave} falhou` : `Espera ${e.chave} passou do teto de ${e.teto_h} h` })) },

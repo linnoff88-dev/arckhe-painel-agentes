@@ -1,4 +1,4 @@
-// Produção: placar `rodadas.jsonl` (início/fim de cada unidade), esperas longas
+// Produçêo: placar `rodadas.jsonl` (início/fim de cada unidade), esperas longas
 // (arquivo JSON {chave: {estado, desde, teto_h, ...}}) e próximos timers do systemd do usuário.
 import type { Coleta, DepsPainel } from '../tipos.js';
 import { corta, inicioDoDia, lerFim, lerJson, linhasJson, paraEpoch } from '../util.js';
@@ -12,7 +12,7 @@ export interface Rodada {
   presa: boolean; aberta_min: number | null;
 }
 
-/** Junta início/fim por unidade (+ edição quando houver). Tolerante a linha sem campo. */
+/** Junta início/fim por unidade (+ ediçêo quando houver). Tolerante a linha sem campo. */
 export function montarRodadas(linhas: LinhaRodada[], agora: number): Rodada[] {
   const ev = linhas
     .map((l) => ({ ...l, t: paraEpoch(l.ts) }))
@@ -28,7 +28,7 @@ export function montarRodadas(linhas: LinhaRodada[], agora: number): Rodada[] {
       const k = l.unidade; abertas.set(k, [...(abertas.get(k) ?? []), r]);
       continue;
     }
-    // fim (ou linha sem fase, tratada como fim): fecha a aberta da mesma edição, senão a mais recente.
+    // fim (ou linha sem fase, tratada como fim): fecha a aberta da mesma ediçêo, senêo a mais recente.
     const lista = abertas.get(l.unidade) ?? [];
     let i = ed ? lista.findIndex((r) => r.edicao === ed) : -1;
     if (i < 0) i = lista.length - 1;

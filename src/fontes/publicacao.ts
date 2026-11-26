@@ -1,5 +1,5 @@
-// Publicação: histórico de envios (JSONL, só o fim do arquivo) e as filas da
-// config. Registros antigos sem todos os campos são aceitos.
+// Publicaçêo: histórico de envios (JSONL, só o fim do arquivo) e as filas da
+// config. Registros antigos sem todos os campos sêo aceitos.
 import type { Coleta, DepsPainel } from '../tipos.js';
 import { coletarFilas } from './filas.js';
 import { corta, inicioDoDia, lerFim, linhasJson, paraEpoch } from '../util.js';

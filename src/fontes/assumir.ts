@@ -1,7 +1,7 @@
-// Assumir uma sessão do Claude pelo painel: só sessões abertas dentro do servidor
-// tmux do painel (`tmux -L <tmux_servidor>`, padrão "painel"). Ver a tela =
+// Assumir uma sessêo do Claude pelo painel: só sessões abertas dentro do servidor
+// tmux do painel (`tmux -L <tmux_servidor>`, padrêo "painel"). Ver a tela =
 // `tmux capture-pane`; digitar = `tmux send-keys`. Liga só com PAINEL_ASSUMIR=1;
-// a sessão de login + CSRF autenticam. Cada envio vai para <pasta_dados>/assumir.log
+// a sessêo de login + CSRF autenticam. Cada envio vai para <pasta_dados>/assumir.log
 // (só o início do texto, mascarado; nunca inteiro).
 import { appendFileSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
@@ -43,24 +43,24 @@ export type Resposta = { status: number; corpo: Record<string, unknown> };
 export async function telaDoPane(d: DepsPainel, pane: string): Promise<Resposta> {
   if (!/^%\d+$/.test(pane)) return { status: 400, corpo: { erro: 'pane inválido' } };
   const r = await d.exec('tmux', [...servidorTmux(d), 'capture-pane', '-p', '-J', '-t', pane, '-S', '-120'], 3000);
-  if (!r.ok) return { status: 410, corpo: { erro: 'a sessão do tmux não respondeu (fechou?)' } };
+  if (!r.ok) return { status: 410, corpo: { erro: 'a sessêo do tmux nêo respondeu (fechou?)' } };
   return { status: 200, corpo: { tela: mascarar(r.stdout.replace(/\s+$/, '')) } };
 }
 
-/** Envia texto e/ou uma tecla para o pane da sessão. */
+/** Envia texto e/ou uma tecla para o pane da sessêo. */
 export async function enviarAoPane(d: DepsPainel, pane: string, corpoBruto: string, quem: string, sid: string): Promise<Resposta> {
-  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstração: nada é digitado' } };
+  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstraçêo: nada é digitado' } };
   if (!d.assumir) return { status: 403, corpo: { erro: 'Assumir está desligado (inicie o painel com PAINEL_ASSUMIR=1)' } };
   let b: { texto?: unknown; tecla?: unknown; enter?: unknown };
   try { b = JSON.parse(corpoBruto || '{}') as typeof b; } catch { return { status: 400, corpo: { erro: 'JSON inválido' } }; }
   const texto = typeof b.texto === 'string' ? b.texto : '';
   const tecla = typeof b.tecla === 'string' ? b.tecla : '';
   if (texto.length > 4000) return { status: 413, corpo: { erro: 'texto grande demais (máx. 4000)' } };
-  if (tecla && !TECLAS.has(tecla)) return { status: 400, corpo: { erro: 'tecla não permitida' } };
+  if (tecla && !TECLAS.has(tecla)) return { status: 400, corpo: { erro: 'tecla nêo permitida' } };
   if (!texto && !tecla) return { status: 400, corpo: { erro: 'nada para enviar' } };
   if (texto) {
     const r = await d.exec('tmux', [...servidorTmux(d), 'send-keys', '-t', pane, '-l', '--', texto], 3000);
-    if (!r.ok) return { status: 410, corpo: { erro: 'não consegui digitar na sessão (fechou?)' } };
+    if (!r.ok) return { status: 410, corpo: { erro: 'nêo consegui digitar na sessêo (fechou?)' } };
   }
   const teclaFinal = tecla || (b.enter === false || !texto ? '' : 'Enter');
   if (teclaFinal) {
@@ -75,23 +75,23 @@ export async function enviarAoPane(d: DepsPainel, pane: string, corpoBruto: stri
   return { status: 200, corpo: { ok: true } };
 }
 
-/** Acha o pane de uma sessão viva pelo id (dados do painel). */
+/** Acha o pane de uma sessêo viva pelo id (dados do painel). */
 export function paneDoId(vivos: { session_id: string; tmux?: string | null }[], id: string): string | null {
   if (!SID.test(id)) return null;
   return vivos.find((s) => s.session_id === id)?.tmux ?? null;
 }
 
-/** Abre uma sessão NOVA (o `lancador` da config, padrão `claude`) no tmux do painel, numa pasta
- * dentro de `novo_terminal.raiz` (padrão ~/projetos). Mesmas travas do Assumir (PAINEL_ASSUMIR=1, CSRF). */
+/** Abre uma sessêo NOVA (o `lancador` da config, padrêo `claude`) no tmux do painel, numa pasta
+ * dentro de `novo_terminal.raiz` (padrêo ~/projetos). Mesmas travas do Assumir (PAINEL_ASSUMIR=1, CSRF). */
 export async function novoTerminal(d: DepsPainel, corpoBruto: string, quem: string): Promise<Resposta> {
-  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstração: nada é aberto' } };
+  if (d.demo) return { status: 403, corpo: { erro: 'modo demonstraçêo: nada é aberto' } };
   if (!d.assumir) return { status: 403, corpo: { erro: 'Assumir desligado (inicie o painel com PAINEL_ASSUMIR=1)' } };
   let pasta = '';
   try { pasta = String((JSON.parse(corpoBruto || '{}') as { pasta?: unknown }).pasta ?? '').trim(); } catch { return { status: 400, corpo: { erro: 'JSON inválido' } }; }
   let raiz = '';
-  try { raiz = realpathSync(d.cfg.novo_terminal.raiz); } catch { return { status: 503, corpo: { erro: 'a pasta raiz de novo_terminal não existe' } }; }
+  try { raiz = realpathSync(d.cfg.novo_terminal.raiz); } catch { return { status: 503, corpo: { erro: 'a pasta raiz de novo_terminal nêo existe' } }; }
   let real = '';
-  try { real = realpathSync(pasta.startsWith('/') ? pasta : join(raiz, pasta)); } catch { return { status: 404, corpo: { erro: 'pasta não existe' } }; }
+  try { real = realpathSync(pasta.startsWith('/') ? pasta : join(raiz, pasta)); } catch { return { status: 404, corpo: { erro: 'pasta nêo existe' } }; }
   if (!(real === raiz || real.startsWith(raiz + '/')) || !statSync(real).isDirectory()) return { status: 400, corpo: { erro: 'só pastas dentro da raiz configurada' } };
   const nome = `painel-${basename(real).replace(/[^\w-]/g, '').slice(0, 30) || 'raiz'}-${Date.now() % 100000}`;
   const r = await d.exec('tmux', [...servidorTmux(d), 'new-session', '-d', '-s', nome, '-c', real, d.cfg.novo_terminal.lancador], 8000);
@@ -101,5 +101,5 @@ export async function novoTerminal(d: DepsPainel, corpoBruto: string, quem: stri
     mkdirSync(dirname(log), { recursive: true, mode: 0o700 });
     appendFileSync(log, JSON.stringify({ em: new Date().toISOString(), quem, novo: nome, pasta: real }) + '\n', { mode: 0o600 });
   } catch { /* log é extra */ }
-  return { status: 200, corpo: { ok: true, nome, pasta: real, aviso: 'a sessão aparece em Terminais em alguns segundos' } };
+  return { status: 200, corpo: { ok: true, nome, pasta: real, aviso: 'a sessêo aparece em Terminais em alguns segundos' } };
 }

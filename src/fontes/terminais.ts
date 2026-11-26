@@ -1,7 +1,7 @@
-// Terminais: sessões do Claude Code nesta máquina. Por padrão lê os registros
+// Terminais: sessões do Claude Code nesta máquina. Por padrêo lê os registros
 // que o próprio Claude Code grava em ~/.claude/sessions/<pid>.json (só os
 // arquivos `<número>.json`; nada mais da pasta é lido). Registro com processo
-// vivo = sessão aberta; com processo morto = interrompida (o Claude saiu sem
+// vivo = sessêo aberta; com processo morto = interrompida (o Claude saiu sem
 // limpar). Alternativa: `terminais.comando` na config, um comando seu que
 // imprima JSON (lista de {session_id, pid, cwd, inicio, tipo, tty}) — com
 // `--interrompidos` deve listar as interrompidas.
@@ -36,7 +36,7 @@ function normalizarTerminal(t: Record<string, unknown>): Terminal {
   };
 }
 
-/** Processo vivo E é um claude (pid reaproveitado depois de reboot não conta). */
+/** Processo vivo E é um claude (pid reaproveitado depois de reboot nêo conta). */
 export function pidVivo(pid: number | null, raiz = '/proc'): boolean {
   if (!pid || pid < 2) return false;
   try { return readFileSync(join(raiz, String(pid), 'cmdline'), 'utf8').includes('claude'); } catch { return false; }

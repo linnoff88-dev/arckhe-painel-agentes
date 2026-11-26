@@ -30,7 +30,7 @@ describe('filas', () => {
     expect(itensTxt('# c\n/x/item-a\n\n/x/item-b\n').map((i) => i.id)).toEqual(['item-a', 'item-b']);
   });
 
-  it('arquivo de esperas vazio vira problema (não "nenhuma espera")', () => {
+  it('arquivo de esperas vazio vira problema (nêo "nenhuma espera")', () => {
     const d = mkdtempSync(join(tmpdir(), 'esp-'));
     writeFileSync(join(d, 'e.json'), '');
     expect(itensEsperas(join(d, 'e.json')).problema).toMatch(/VAZIO/);

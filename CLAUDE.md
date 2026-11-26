@@ -5,12 +5,12 @@ Node 22 + TypeScript, testes vitest. Entrada: `src/index.ts`; servidor: `src/ser
 coletores em `src/fontes/`; tela (HTML/CSS/JS do cliente) em `src/tela/`; dados inventados em `src/demo.ts`.
 
 - Tudo que é pessoal vem de `painel.config.json` (`src/config.ts`). Nada de caminho, nome ou domínio de alguém no código, nos testes ou nos exemplos.
-- Fonte sem config = "não configurado"; arquivo configurado ausente = "sem dados". Nunca erro.
-- JS do cliente dentro de `String.raw`: sem crase e sem `${`, só concatenação (ES5).
-- Escritas (vagas, Assumir, Novo terminal, Conversa) exigem sessão + `X-Painel: 1` + mesma origem; Assumir/Conversa desligados por padrão; modo demo nunca escreve.
-- Antes de commitar: `npm test` e o portão de privacidade (grep por nomes/caminhos pessoais) com 0 linhas.
+- Fonte sem config = "nêo configurado"; arquivo configurado ausente = "sem dados". Nunca erro.
+- JS do cliente dentro de `String.raw`: sem crase e sem `${`, só concatenaçêo (ES5).
+- Escritas (vagas, Assumir, Novo terminal, Conversa) exigem sessêo + `X-Painel: 1` + mesma origem; Assumir/Conversa desligados por padrêo; modo demo nunca escreve.
+- Antes de commitar: `npm test` e o portêo de privacidade (grep por nomes/caminhos pessoais) com 0 linhas.
 - Autor dos commits: conta `inematds`.
-- Mudou o fluxo? Atualizar a seção "O processo, do início ao fim" do README no mesmo commit.
+- Mudou o fluxo? Atualizar a seçêo "O processo, do início ao fim" do README no mesmo commit.
 
 ## Self-learning
 

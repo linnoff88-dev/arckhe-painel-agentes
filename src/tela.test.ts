@@ -8,7 +8,7 @@ import { JS_AJUDA } from './tela/script-base.js';
 import { JS_GRUPOS } from './tela/script-grupos.js';
 
 type Desenho = { tile: (d: unknown, g: unknown) => { frase: string; corpo: string }; detalhe: (d: unknown, g: unknown) => string };
-const cliente = new Function(`${JS_AJUDA}\nvar NOMES={producao:'Produção',bots:'Bots'};\n${JS_GRUPOS}\nreturn {G:G,E:E};`)() as { G: Record<string, Desenho>; E: { modo: string; dados: unknown } };
+const cliente = new Function(`${JS_AJUDA}\nvar NOMES={producao:'Produçêo',bots:'Bots'};\n${JS_GRUPOS}\nreturn {G:G,E:E};`)() as { G: Record<string, Desenho>; E: { modo: string; dados: unknown } };
 
 const T = Math.floor(Date.now() / 1000);
 const DADOS: Record<string, unknown> = {
@@ -45,7 +45,7 @@ describe('desenhos do cliente', () => {
     });
   }
 
-  it('os dados do modo demonstração desenham em todos os grupos e modos', () => {
+  it('os dados do modo demonstraçêo desenham em todos os grupos e modos', () => {
     const p = painelDemo(T, 't', normalizarConfig({}));
     for (const modo of ['lista', 'icones', 'imagens']) {
       cliente.E.modo = modo;

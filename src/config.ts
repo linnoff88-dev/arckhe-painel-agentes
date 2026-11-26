@@ -1,7 +1,7 @@
-// Configuração do painel: tudo que é pessoal (caminhos, serviços, bancos, sites,
+// Configuraçêo do painel: tudo que é pessoal (caminhos, serviços, bancos, sites,
 // nome falado, servidor tmux) vem daqui. Lida de `painel.config.json` (ou do
 // caminho em PAINEL_CONFIG). Toda chave é opcional: sem ela, o grupo aparece
-// como "não configurado" — nunca erro.
+// como "nêo configurado" — nunca erro.
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { resolve } from 'node:path';
@@ -13,7 +13,7 @@ export interface BotCfg { nome: string; banco: string; tabela: string }
 export interface ConfigPainel {
   /** Nome que aparece no topo da tela ("Painel <titulo>"). */
   titulo: string;
-  /** Como o Jarvis chama você na saudação ("Bom dia, <nome>"). */
+  /** Como o Jarvis chama você na saudaçêo ("Bom dia, <nome>"). */
   nome_falado: string;
   porta: number;
   bind: string;
