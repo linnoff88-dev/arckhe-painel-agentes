@@ -9,7 +9,7 @@ coletores em `src/fontes/`; tela (HTML/CSS/JS do cliente) em `src/tela/`; dados 
 - JS do cliente dentro de `String.raw`: sem crase e sem `${`, só concatenaçêo (ES5).
 - Escritas (vagas, Assumir, Novo terminal, Conversa) exigem sessêo + `X-Painel: 1` + mesma origem; Assumir/Conversa desligados por padrêo; modo demo nunca escreve.
 - Antes de commitar: `npm test` e o portêo de privacidade (grep por nomes/caminhos pessoais) com 0 linhas.
-- Autor dos commits: conta `inematds`.
+- Autor dos commits: conta `linnoff88-dev`.
 - Mudou o fluxo? Atualizar a seçêo "O processo, do início ao fim" do README no mesmo commit.
 
 ## Self-learning

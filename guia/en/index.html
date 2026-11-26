@@ -7,10 +7,10 @@
 <meta name="description" content="Dashboard to view and organize your AI agents in one place: Claude Code sessions, bots, publishing queues, credits, sites, and available machine capacity. Arrange the boards your way and chat with them.">
 <meta property="og:title" content="painel-agentes — your agents organized on one screen">
 <meta property="og:description" content="Claude Code sessions, bots, queues, credits, and sites on one screen, with a Jarvis version and demo mode.">
-<meta property="og:image" content="https://inematds.github.io/painel-agentes/guia/assets/banner-en.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/painel-agentes/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/painel-agentes/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/painel-agentes/guia/es/">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -49,8 +49,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb);white-space:nowrap}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -126,9 +126,9 @@
   <a class="brand" href="#top"><span class="emoji">🗂️</span> painel-agentes</a>
   <span class="sep">|</span>
   <span class="clubpro">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://ARCKHÉ.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <div class="links">
     <a class="sec" href="#oque">What it is</a>
@@ -137,7 +137,7 @@
     <a class="sec" href="#seguranca">Security</a>
     <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-    <a class="btn" href="https://github.com/inematds/painel-agentes" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/painel-agentes" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -150,7 +150,7 @@
       <p class="lead">Claude Code terminals, bots, queues and credits in a dashboard you can arrange your way — and use to talk to them.</p>
       <div class="cta">
         <a class="btn" href="#guia">Start the guide</a>
-        <a class="btn ghost" href="https://github.com/inematds/painel-agentes" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/painel-agentes" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
     <figure><img src="../assets/banner-en.jpg" alt="Banner: Agent dashboard — see and organise your agents on one screen"></figure>
@@ -237,7 +237,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Download and install</h3>
     <p>Clone the repository, install the dependencies and build it.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/painel-agentes</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/painel-agentes</span>
 <span class="k">cd</span> painel-agentes
 <span class="k">npm ci</span> &amp;&amp; <span class="k">npm run build</span></pre>
     <p>If you see a <code>better-sqlite3</code> build error, you can carry on: it is optional. The dashboard works the same without it; only the Bots panel stops reading databases and shows services only.</p>
@@ -256,7 +256,7 @@
 <pre><span class="k">cp</span> painel.config.exemplo.json painel.config.json
 <span class="k">nano</span> painel.config.json   <span class="c"># point to the paths for your queues, bots and sites</span></pre>
     <p>The example includes made-up bots, queues and sites (<code>bot-tarefas</code>, <code>exemplo.com</code>): delete those entries or replace them with your own, or the panels will show "no data" or false alerts. The Credits panel only shows Claude limits if your statusline (the Claude Code status line) writes the file specified in <code>creditos.limites_claude</code>.</p>
-    <p>Claude Code sessions appear without any setup: the dashboard already looks in <code>~/.claude</code>. The full list of keys is in the <a href="https://github.com/inematds/painel-agentes/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p>
+    <p>Claude Code sessions appear without any setup: the dashboard already looks in <code>~/.claude</code>. The full list of keys is in the <a href="https://github.com/linnoff88-dev/painel-agentes/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p>
   </div></div>
 
   <div class="step"><div class="b">4</div><div>
@@ -327,7 +327,7 @@ WantedBy=default.target</pre>
     <tr><td>Needs</td><td>Node 20+ and Linux</td><td>Python 3 and a browser</td></tr>
     <tr><td>What it shows</td><td>9 panels: Claude Code sessions, bots, production, item-by-item queues, credits, sites, vacancies, machine and what is waiting for you</td><td>timers, queues, logs and your pending tasks, in a HUD style with voice</td></tr>
     <tr><td>Arrange, Chat, Take control</td><td>yes (Chat and Take control are off by default)</td><td>no: the buttons only mark things on screen</td></tr>
-    <tr><td>Guide</td><td>this page</td><td><a href="https://inematds.github.io/jarvis-painel/guia/" target="_blank" rel="noopener">jarvis-painel/guia</a></td></tr>
+    <tr><td>Guide</td><td>this page</td><td><a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">jarvis-painel/guia</a></td></tr>
   </table></div>
 </div></section>
 
@@ -335,8 +335,8 @@ WantedBy=default.target</pre>
   <div class="wrap">
     <span class="pill">Node 22</span><span class="pill">TypeScript</span><span class="pill">no framework</span><span class="pill">MIT</span>
     <p style="margin-top:18px">painel-agentes · your agents on one screen ·
-      <a href="https://github.com/inematds/painel-agentes">github.com/inematds/painel-agentes</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/painel-agentes">github.com/linnoff88-dev/painel-agentes</a> ·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
 

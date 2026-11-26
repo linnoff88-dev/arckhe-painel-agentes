@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/index.js",
   "license": "MIT",
-  "author": "INEMA",
+  "author": "ARCKHÉ",
   "scripts": {
     "build": "tsc",
     "test": "vitest run",

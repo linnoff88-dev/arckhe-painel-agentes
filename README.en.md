@@ -1,6 +1,6 @@
 # painel-agentes
 
-[![painel-agentes](guia/assets/banner-en.jpg)](https://inematds.github.io/painel-agentes/guia/en/)
+[![painel-agentes](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,9 +10,9 @@ painel-agentes is a page that runs on your computer and shows, all on one screen
 
 ## 📖 User guide
 
-Complete guide (landing page + walkthrough, with screenshots): **https://inematds.github.io/painel-agentes/guia/en/**
+Complete guide (landing page + walkthrough, with screenshots): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
-Simple Python version (one file): [jarvis-painel](https://inematds.github.io/jarvis-painel/guia/).
+Simple Python version (one file): [jarvis-painel](https://linnoff88-dev.github.io/arckhe-/guia/).
 
 The dashboard interface is in Portuguese.
 
@@ -25,7 +25,7 @@ work slots, and **all Claude Code sessions currently open**, including who opene
 each one (👤 you or 🤖 an agent).
 
 Node 22 + TypeScript, no framework, no client-side build, no database of its own. It only reads
-what is already on the machine. Inspired by the INEMA dashboard.
+what is already on the machine. Inspired by the ARCKHÉ dashboard.
 
 ## Who it’s for
 
@@ -72,7 +72,7 @@ and keyboard shortcuts (1 Good morning · 2 Status · 3 What's waiting · 4 Focu
 ## Installation
 
 ```bash
-git clone https://github.com/inematds/painel-agentes
+git clone https://github.com/linnoff88-dev/painel-agentes
 cd painel-agentes
 npm ci && npm run build
 cp painel.config.exemplo.json painel.config.json   # edit the paths (or remove anything you don't use)
@@ -199,4 +199,4 @@ backticks or `${` inside it**, concatenation only (ES5). The tests check this.
 
 ## License
 
-MIT © INEMA
+MIT © ARCKHÉ

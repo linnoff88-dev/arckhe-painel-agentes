@@ -1,6 +1,6 @@
 ï»¿# painel-agentes
 
-[![painel-agentes](guia/assets/banner.jpg)](https://inematds.github.io/painel-agentes/guia/)
+[![painel-agentes](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -10,9 +10,9 @@ O painel-agentes êÂ© uma pêÂ¡gina que roda no seu computador e mostra,
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo, com as telas): **https://inematds.github.io/painel-agentes/guia/**
+Guia completo (landing + passo a passo, com as telas): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
-VersêÂ£o simples em Python (um arquivo): [jarvis-painel](https://inematds.github.io/jarvis-painel/guia/).
+VersêÂ£o simples em Python (um arquivo): [jarvis-painel](https://linnoff88-dev.github.io/arckhe-/guia/).
 
 ## Em detalhe
 
@@ -23,7 +23,7 @@ sites, as vagas de trabalho pesado e **todas as sessêÂµes do Claude Code ab
 com quem abriu cada uma (ê°Å¸âÂ¤ vocêÂª ou ê°Å¸Â¤â um agente).
 
 Node 22 + TypeScript, sem framework, sem build no cliente, sem banco prêÂ³prio. SêÂ³ lêÂª o
-que jêÂ¡ estêÂ¡ na mêÂ¡quina. Inspirado no painel do INEMA.
+que jêÂ¡ estêÂ¡ na mêÂ¡quina. Inspirado no painel do ARCKHÉ.
 
 ## Para quem êÂ©
 
@@ -69,7 +69,7 @@ de teclado (1 Bom dia êÂ· 2 Status êÂ· 3 O que espera êÂ· 4 Modo 
 ## InstalaêÂ§êÂ£o
 
 ```bash
-git clone https://github.com/inematds/painel-agentes
+git clone https://github.com/linnoff88-dev/painel-agentes
 cd painel-agentes
 npm ci && npm run build
 cp painel.config.exemplo.json painel.config.json   # edite os caminhos (ou apague o que nêÂ£o usa)
@@ -195,7 +195,7 @@ crase nem `${` dentro dele**, sêÂ³ concatenaêÂ§êÂ£o (ES5). Os tes
 
 ## LicenêÂ§a
 
-MIT êÂ© INEMA
+MIT êÂ© ARCKHÉ
 
 ---
 
