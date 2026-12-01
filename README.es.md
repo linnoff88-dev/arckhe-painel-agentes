@@ -1,6 +1,6 @@
 # painel-agentes
 
-[![painel-agentes](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![painel-agentes](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,9 +10,9 @@ painel-agentes es una página que se ejecuta en tu computadora y muestra, en una
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso, con las pantallas): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso, con las pantallas): **https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/es/**
 
-Versión simple en Python (un archivo): [jarvis-painel](https://linnoff88-dev.github.io/arckhe-/guia/).
+Versión simple en Python (un archivo): [jarvis-painel](https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/).
 
 La interfaz del panel está en portugués.
 
@@ -71,7 +71,7 @@ de teclado (1 Buenos días · 2 Estado · 3 Qué espera · 4 Modo enfoque · 5 C
 ## Instalación
 
 ```bash
-git clone https://github.com/linnoff88-dev/painel-agentes
+git clone https://github.com/linnoff88-dev/arckhe-painel-agentes
 cd painel-agentes
 npm ci && npm run build
 cp painel.config.exemplo.json painel.config.json   # edite los caminos (o borre lo que no usa)

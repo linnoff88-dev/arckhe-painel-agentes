@@ -1,6 +1,6 @@
 # painel-agentes
 
-[![painel-agentes](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![painel-agentes](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,9 +10,9 @@ painel-agentes is a page that runs on your computer and shows, all on one screen
 
 ## 📖 User guide
 
-Complete guide (landing page + walkthrough, with screenshots): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + walkthrough, with screenshots): **https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/en/**
 
-Simple Python version (one file): [jarvis-painel](https://linnoff88-dev.github.io/arckhe-/guia/).
+Simple Python version (one file): [jarvis-painel](https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/).
 
 The dashboard interface is in Portuguese.
 
@@ -72,7 +72,7 @@ and keyboard shortcuts (1 Good morning · 2 Status · 3 What's waiting · 4 Focu
 ## Installation
 
 ```bash
-git clone https://github.com/linnoff88-dev/painel-agentes
+git clone https://github.com/linnoff88-dev/arckhe-painel-agentes
 cd painel-agentes
 npm ci && npm run build
 cp painel.config.exemplo.json painel.config.json   # edit the paths (or remove anything you don't use)

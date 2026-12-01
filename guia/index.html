@@ -1,29 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>painel-agentes — seus agentes organizados numa tela só</title>
 <meta name="description" content="Painel para ver e organizar seus agentes de IA num lugar só: sessões do Claude Code, robôs, filas de publicaçêo, créditos, sites e vagas da máquina. Você arruma os quadros do seu jeito e conversa com eles.">
 <meta property="og:title" content="painel-agentes — seus agentes organizados numa tela só">
 <meta property="og:description" content="Sessões do Claude Code, robôs, filas, créditos e sites numa tela só, com versêo Jarvis e modo demonstraçêo.">
-<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-/guia/assets/banner.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-painel-agentes/../capa/capa.png">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     --bad:#f0918a; --warnbg:rgba(240,145,138,.08);
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     --bad:#a83426; --warnbg:rgba(168,52,38,.06);
     color-scheme:light;
   }
@@ -31,9 +32,9 @@
   body.light .hero .glow{opacity:.5}
   body.light pre{background:#0e0e14;color:#d6d6e0}
   body.light pre .c{color:#8a8a98}
-  body.light pre .k{color:#f0c070}
-  body.light .btn{background:#FACC15}
-  body.light .step .b{background:#FACC15}
+  body.light pre .k{color:#aa85b1}
+  body.light .btn{background:#6C67BD}
+  body.light .step .b{background:#6C67BD}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -60,7 +61,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:1020px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -93,7 +94,7 @@
   pre .c{color:#8a8a98} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:28px}
   .step>div{min-width:0}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -138,7 +139,7 @@
     <a class="sec" href="#seguranca">Segurança</a>
     <span class="lang"><a class="on" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/painel-agentes" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-painel-agentes" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -151,10 +152,10 @@
       <p class="lead">Terminais do Claude Code, robôs, filas e créditos num painel que você arruma do seu jeito — e de onde conversa com eles.</p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/painel-agentes" target="_blank" rel="noopener">Ver no GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-painel-agentes" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/banner.jpg" alt="Banner: Painel de agentes — veja e organize seus agentes numa tela só"></figure>
+    <figure><img src="../capa/capa.png" alt="Banner: Painel de agentes — veja e organize seus agentes numa tela só"></figure>
   </div>
 </header>
 
@@ -167,7 +168,7 @@
   <span class="chip">O que é</span>
   <h2>Uma tela para os agentes que trabalham por você</h2>
   <p class="sub">Quem usa agentes acaba com cinco terminais abertos, dois robôs rodando de madrugada e uma fila que ninguém olhou. O painel junta tudo e diz o que está esperando por você.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Banner: terminais, robôs, filas, créditos, organizar e conversar" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/../capa/capa.png" alt="Banner: terminais, robôs, filas, créditos, organizar e conversar" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>👀 Vê tudo de relance</h3><p>Nove quadros: o que espera você, máquina, bots, produçêo, publicaçêo, créditos, sites, vagas e terminais. Cada um diz em uma frase se está tudo bem.</p></div>
     <div class="card"><h3>🧩 Organiza do seu jeito</h3><p>O botêo <b>Organizar</b> troca os quadros de lugar (tocando ou arrastando). Três jeitos de ver — Lista, Ícones e Imagens — e uma versêo Jarvis com voz.</p></div>
@@ -238,7 +239,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Baixe e instale</h3>
     <p>Clona o repositório, instala as dependências e compila.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/painel-agentes</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-painel-agentes</span>
 <span class="k">cd</span> painel-agentes
 <span class="k">npm ci</span> &amp;&amp; <span class="k">npm run build</span></pre>
     <p>Se aparecer um erro de compilaçêo do <code>better-sqlite3</code>, pode seguir: ele é opcional. Sem ele o painel funciona igual; só o quadro Bots deixa de ler os bancos e mostra apenas os serviços.</p>
@@ -257,7 +258,7 @@
 <pre><span class="k">cp</span> painel.config.exemplo.json painel.config.json
 <span class="k">nano</span> painel.config.json   <span class="c"># aponte os caminhos das suas filas, bots e sites</span></pre>
     <p>O exemplo vem com bots, filas e sites de mentira (<code>bot-tarefas</code>, <code>exemplo.com</code>): apague essas entradas ou troque pelos seus, senêo os quadros mostram "sem dados" ou alertas falsos. O quadro Créditos só mostra os limites do Claude se a sua statusline (a linha de status do Claude Code) gravar o arquivo indicado em <code>creditos.limites_claude</code>.</p>
-    <p>As sessões do Claude Code aparecem sem configurar nada: o painel já procura em <code>~/.claude</code>. A lista completa de chaves está no <a href="https://github.com/linnoff88-dev/painel-agentes#configura%C3%A7%C3%A3o-painelconfigjson" target="_blank" rel="noopener">README</a>.</p>
+    <p>As sessões do Claude Code aparecem sem configurar nada: o painel já procura em <code>~/.claude</code>. A lista completa de chaves está no <a href="https://github.com/linnoff88-dev/arckhe-painel-agentes#configura%C3%A7%C3%A3o-painelconfigjson" target="_blank" rel="noopener">README</a>.</p>
   </div></div>
 
   <div class="step"><div class="b">4</div><div>
@@ -328,7 +329,7 @@ WantedBy=default.target</pre>
     <tr><td>Precisa de</td><td>Node 20+ e Linux</td><td>Python 3 e um navegador</td></tr>
     <tr><td>O que mostra</td><td>9 quadros: sessões do Claude Code, bots, produçêo, filas item por item, créditos, sites, vagas, máquina e o que espera você</td><td>timers, filas, logs e suas pendências, em visual de HUD com voz</td></tr>
     <tr><td>Organizar, Conversar, Assumir</td><td>sim (Conversar e Assumir desligados por padrêo)</td><td>nêo: os botões só marcam na tela</td></tr>
-    <tr><td>Guia</td><td>esta página</td><td><a href="https://linnoff88-dev.github.io/arckhe-/guia/" target="_blank" rel="noopener">jarvis-painel/guia</a></td></tr>
+    <tr><td>Guia</td><td>esta página</td><td><a href="https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/" target="_blank" rel="noopener">jarvis-painel/guia</a></td></tr>
   </table></div>
 </div></section>
 
@@ -336,7 +337,7 @@ WantedBy=default.target</pre>
   <div class="wrap">
     <span class="pill">Node 22</span><span class="pill">TypeScript</span><span class="pill">sem framework</span><span class="pill">MIT</span>
     <p style="margin-top:18px">painel-agentes · seus agentes numa tela só ·
-      <a href="https://github.com/linnoff88-dev/painel-agentes">github.com/linnoff88-dev/painel-agentes</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-painel-agentes">github.com/linnoff88-dev/arckhe-painel-agentes</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>
