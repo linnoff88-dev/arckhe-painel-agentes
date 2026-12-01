@@ -256,12 +256,12 @@
 <pre><span class="k">cp</span> painel.config.exemplo.json painel.config.json
 <span class="k">nano</span> painel.config.json   <span class="c"># point to the paths for your queues, bots and sites</span></pre>
     <p>The example includes made-up bots, queues and sites (<code>bot-tarefas</code>, <code>exemplo.com</code>): delete those entries or replace them with your own, or the panels will show "no data" or false alerts. The Credits panel only shows Claude limits if your statusline (the Claude Code status line) writes the file specified in <code>creditos.limites_claude</code>.</p>
-    <p>Claude Code sessions appear without any setup: the dashboard already looks in <code>~/.claude</code>. The full list of keys is in the <a href="https://github.com/linnoff88-dev/painel-agentes/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p>
+    <p>Claude Code sessions appear without any setup: the dashboard already looks in <code>~/.claude</code>. The full list of keys is in the <a href="https://github.com/linnoff88-dev/arckhe-painel-agentes/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p>
   </div></div>
 
   <div class="step"><div class="b">4</div><div>
     <h3>Set a password</h3>
-    <p>Only a password summary (hash) is saved. The password must be at least 12 characters long. With <code>--gerar</code>, the dashboard creates a strong password and saves it to the file <code>~/.config/painel-agentes/senha-inicial.txt</code> (the terminal shows the path): read it, keep it somewhere safe and delete that file.</p>
+    <p>Only a password summary (hash) is saved. The password must be at least 12 characters long. With <code>--gerar</code>, the dashboard creates a strong password and saves it to the file <code>~/.config/arckhe-painel-agentes/senha-inicial.txt</code> (the terminal shows the path): read it, keep it somewhere safe and delete that file.</p>
 <pre><span class="k">npm run senha</span>              <span class="c"># you type the password</span>
 <span class="k">npm run senha</span> -- --gerar    <span class="c"># or it generates one for you</span></pre>
   </div></div>

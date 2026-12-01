@@ -1,5 +1,5 @@
 // Define a senha do painel. Grava SÓ o hash scrypt em
-// ~/.config/painel-agentes/senha.json (600; a pasta segue `pasta_dados` da config).
+// ~/.config/arckhe-painel-agentes/senha.json (600; a pasta segue `pasta_dados` da config).
 // Nunca imprime a senha.
 //   npm run senha                 pede a senha duas vezes, sem eco
 //   npm run senha -- --gerar      cria uma senha forte e a escreve UMA vez em

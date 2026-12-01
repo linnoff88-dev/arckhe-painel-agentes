@@ -12,7 +12,7 @@ export async function checarSite(f: typeof fetch, url: string, agora: number): P
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 8000);
   try {
-    const r = await f(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'painel-agentes/1 (checagem de disponibilidade)' } });
+    const r = await f(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'User-Agent': 'arckhe-painel-agentes/1 (checagem de disponibilidade)' } });
     try { await r.body?.cancel(); } catch { /* corpo já fechado */ }
     return { url, ok: r.status < 400, status: r.status, ms: Date.now() - t0, erro: r.status >= 400 ? `HTTP ${r.status}` : null, em: agora };
   } catch (e) {

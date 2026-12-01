@@ -89,7 +89,7 @@ export function normalizarConfig(bruto: unknown, home = homedir()): ConfigPainel
     creditos: {
       limites_claude: x(cred.limites_claude),
       sessoes_codex: def(cred.sessoes_codex, '~/.codex/sessions'),
-      avisos: def(cred.avisos, '~/.config/painel-agentes/avisos.json'),
+      avisos: def(cred.avisos, '~/.config/arckhe-painel-agentes/avisos.json'),
     },
     sites: lista(b.sites).filter((s) => /^https?:\/\//.test(s)),
     vagas: {

@@ -256,12 +256,12 @@
 <pre><span class="k">cp</span> painel.config.exemplo.json painel.config.json
 <span class="k">nano</span> painel.config.json   <span class="c"># indica las rutas de tus colas, bots y sitios</span></pre>
     <p>El ejemplo incluye bots, colas y sitios ficticios (<code>bot-tarefas</code>, <code>exemplo.com</code>): borra esas entradas o cámbialas por las tuyas; de lo contrario, los cuadros mostrarán "sin datos" o alertas falsas. El cuadro Créditos solo muestra los límites de Claude si la statusline (línea de estado de Claude Code) guarda el archivo indicado en <code>creditos.limites_claude</code>.</p>
-    <p>Las sesiones de Claude Code aparecen sin configurar nada: el panel ya las busca en <code>~/.claude</code>. La lista completa de claves está en el <a href="https://github.com/linnoff88-dev/painel-agentes/blob/main/README.es.md" target="_blank" rel="noopener">README</a>.</p>
+    <p>Las sesiones de Claude Code aparecen sin configurar nada: el panel ya las busca en <code>~/.claude</code>. La lista completa de claves está en el <a href="https://github.com/linnoff88-dev/arckhe-painel-agentes/blob/main/README.es.md" target="_blank" rel="noopener">README</a>.</p>
   </div></div>
 
   <div class="step"><div class="b">4</div><div>
     <h3>Configura la contraseña</h3>
-    <p>Solo se guarda el resumen (hash) de la contraseña. La contraseña debe tener al menos 12 caracteres. Con <code>--gerar</code>, el panel crea una contraseña segura y la guarda en el archivo <code>~/.config/painel-agentes/senha-inicial.txt</code> (la terminal muestra la ruta): léela, guárdala en un lugar seguro y borra ese archivo.</p>
+    <p>Solo se guarda el resumen (hash) de la contraseña. La contraseña debe tener al menos 12 caracteres. Con <code>--gerar</code>, el panel crea una contraseña segura y la guarda en el archivo <code>~/.config/arckhe-painel-agentes/senha-inicial.txt</code> (la terminal muestra la ruta): léela, guárdala en un lugar seguro y borra ese archivo.</p>
 <pre><span class="k">npm run senha</span>              <span class="c"># escribes la contraseña</span>
 <span class="k">npm run senha</span> -- --gerar    <span class="c"># o genera una por ti</span></pre>
   </div></div>

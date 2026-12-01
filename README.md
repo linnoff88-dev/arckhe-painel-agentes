@@ -127,7 +127,7 @@ Outro caminho: `PAINEL_CONFIG=/caminho/config.json`.
 | `publicacao.filas` | lista de `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = quem consome a fila, sêÂ³ para leitura humana) | `[]` |
 | `creditos.limites_claude` | JSON que a sua statusline grava com `rate_limits` | ê¢â¬â |
 | `creditos.sessoes_codex` | pasta das sessêÂµes do Codex | `~/.codex/sessions` |
-| `creditos.avisos` | lista `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
+| `creditos.avisos` | lista `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/arckhe-painel-agentes/avisos.json` |
 | `sites` | URLs a checar | `[]` |
 | `vagas.arquivo` | `{"gpu": 1, "_teto": {"gpu": 2}}` | ê¢â¬â |
 | `vagas.status_comando` | comando que imprime o status em JSON (lista de argumentos) | ê¢â¬â |

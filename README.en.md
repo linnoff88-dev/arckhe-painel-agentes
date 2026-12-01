@@ -130,7 +130,7 @@ To use another path: `PAINEL_CONFIG=/path/config.json`.
 | `publicacao.filas` | list of `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = who consumes the queue, for human reading only) | `[]` |
 | `creditos.limites_claude` | JSON written by your statusline with `rate_limits` | — |
 | `creditos.sessoes_codex` | Codex sessions folder | `~/.codex/sessions` |
-| `creditos.avisos` | list `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
+| `creditos.avisos` | list `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/arckhe-painel-agentes/avisos.json` |
 | `sites` | URLs to check | `[]` |
 | `vagas.arquivo` | `{"gpu": 1, "_teto": {"gpu": 2}}` | — |
 | `vagas.status_comando` | command that prints status as JSON (list of arguments) | — |

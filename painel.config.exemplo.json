@@ -14,31 +14,31 @@
   ],
 
   "producao": {
-    "rodadas": "~/.local/share/painel-agentes/rodadas.jsonl",
-    "esperas": "~/.local/share/painel-agentes/esperas.json",
+    "rodadas": "~/.local/share/arckhe-painel-agentes/rodadas.jsonl",
+    "esperas": "~/.local/share/arckhe-painel-agentes/esperas.json",
     "timers": true,
     "timers_ignorar": "^(snap|apt|fwupd)"
   },
 
   "publicacao": {
-    "historico": "~/.local/share/painel-agentes/envios.jsonl",
+    "historico": "~/.local/share/arckhe-painel-agentes/envios.jsonl",
     "filas": [
       { "chave": "fila-videos", "nome": "Fila de vídeos", "arquivo": "~/filas/videos.json", "formato": "json", "quem": "timer fila-videos: 9, 13 e 18 h" },
       { "chave": "fila-posts", "nome": "Posts agendados", "arquivo": "~/filas/posts.txt", "formato": "txt", "quem": "à mêo" },
-      { "chave": "esperas", "nome": "Esperas longas", "arquivo": "~/.local/share/painel-agentes/esperas.json", "formato": "esperas", "quem": "vigia de esperas, a cada 5 min" }
+      { "chave": "esperas", "nome": "Esperas longas", "arquivo": "~/.local/share/arckhe-painel-agentes/esperas.json", "formato": "esperas", "quem": "vigia de esperas, a cada 5 min" }
     ]
   },
 
   "creditos": {
     "limites_claude": "/tmp/limites-claude.json",
     "sessoes_codex": "~/.codex/sessions",
-    "avisos": "~/.config/painel-agentes/avisos.json"
+    "avisos": "~/.config/arckhe-painel-agentes/avisos.json"
   },
 
   "sites": ["https://exemplo.com", "https://blog.exemplo.com"],
 
   "vagas": {
-    "arquivo": "~/.config/painel-agentes/vagas.json",
+    "arquivo": "~/.config/arckhe-painel-agentes/vagas.json",
     "status_comando": null,
     "mudar_comando": null,
     "internas": {}

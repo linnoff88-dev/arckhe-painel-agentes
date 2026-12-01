@@ -129,7 +129,7 @@ Otra ruta: `PAINEL_CONFIG=/caminho/config.json`.
 | `publicacao.filas` | lista de `{chave, nome, arquivo, formato: json\|txt\|esperas, quem}` (`quem` = quién consume la cola, solo para lectura humana) | `[]` |
 | `creditos.limites_claude` | JSON que tu statusline guarda con `rate_limits` | — |
 | `creditos.sessoes_codex` | carpeta de sesiones de Codex | `~/.codex/sessions` |
-| `creditos.avisos` | lista `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/painel-agentes/avisos.json` |
+| `creditos.avisos` | lista `[{titulo, ate: "AAAA-MM-DD", nivel: aviso\|erro\|info}]` | `~/.config/arckhe-painel-agentes/avisos.json` |
 | `sites` | URLs que se deben comprobar | `[]` |
 | `vagas.arquivo` | `{"gpu": 1, "_teto": {"gpu": 2}}` | — |
 | `vagas.status_comando` | comando que imprime el estado en JSON (lista de argumentos) | — |
