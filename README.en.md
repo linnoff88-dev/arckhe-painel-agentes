@@ -1,6 +1,6 @@
 # painel-agentes
 
-[![painel-agentes](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/en/)
+[![painel-agentes](https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/)](https://linnoff88-dev.github.io/arckhe-painel-agentes/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
